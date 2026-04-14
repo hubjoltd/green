@@ -41,3 +41,9 @@ id = "JwO0-L88SC3FJnk510twQ"
 uri = "file://MilkCrop-Shopify-Theme.zip"
 type = "unspecified"
 title = "MilkCrop Shopify Theme"
+
+[[outputs]]
+id = "pye-jkQEzVwXHDEyRQKfQ"
+uri = "file://MilkCrop-Shopify-Theme-Updated.zip"
+type = "unspecified"
+title = "MilkCrop Shopify Theme — Updated"
