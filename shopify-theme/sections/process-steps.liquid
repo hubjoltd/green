@@ -1,109 +1,201 @@
-<section class="section-padding bilona-process-section">
+<section class="bilona-section">
   <div class="container">
-    <div class="text-center fade-in section-heading">
+    <div class="text-center bilona-header">
       <span class="badge-green">Our Process</span>
-      <h2 class="section-title bilona-process-title">Traditional Bilona Method</h2>
-      <p class="section-sub">The ancient way to pure, nutrient-rich ghee — slow, careful, and made in small batches from fresh farm milk.</p>
+      <h2 class="section-title" style="margin-top:0.75rem;">Traditional Bilona Method</h2>
+      <p class="section-sub">The ancient way to pure, nutrient-rich ghee — from our farm to your table.</p>
     </div>
 
-    <div class="bilona-process-board fade-in">
-      <div class="bilona-process-grid">
-        {% if section.blocks.size > 0 %}
-          {% for block in section.blocks %}
-            {% assign label = block.settings.label | default: 'Fresh Farm Milk' %}
-            {% assign desc = block.settings.description | default: '' %}
-            {% assign process_image = '' %}
-            {% case forloop.index %}
-              {% when 1 %}
-                {% assign process_image = 'bilona-milking.png' %}
-              {% when 2 %}
-                {% assign process_image = 'bilona-heating.png' %}
-              {% when 3 %}
-                {% assign process_image = 'bilona-curd.png' %}
-              {% when 4 %}
-                {% assign process_image = 'bilona-churning.png' %}
-              {% else %}
-                {% assign process_image = 'bilona-ghee.png' %}
-            {% endcase %}
-            {% if desc == blank %}
-              {% case label %}
-                {% when 'Fresh A2 Cow & Buffalo Milk' %}
-                  {% assign desc = 'Fresh milk comes from our own farm-raised cows and buffaloes.' %}
-                {% when 'Gentle Heating of Milk' %}
-                  {% assign desc = 'Milk is slowly warmed to prepare it for natural fermentation.' %}
-                {% when 'Natural Curd Formation' %}
-                  {% assign desc = 'The milk is set into curd naturally, giving ghee its depth and aroma.' %}
-                {% when 'Bilona Method Churning' %}
-                  {% assign desc = 'Curd is hand-churned to separate rich butter in the traditional way.' %}
-                {% when 'Butter Heating' %}
-                  {% assign desc = 'Butter is gently heated until it transforms into golden aromatic ghee.' %}
-                {% when 'Packed Fresh for You' %}
-                  {% assign desc = 'The finished ghee is filtered, packed, and sent fresh to your home.' %}
-                {% else %}
-                  {% assign desc = 'Every step is handled slowly and carefully for purity and taste.' %}
-              {% endcase %}
-            {% endif %}
-            <article class="bilona-step-card fade-in" style="--step-delay:{{ forloop.index0 | times: 0.12 }}s;" {{ block.shopify_attributes }}>
-              <div class="bilona-step-card__number">{{ forloop.index }}</div>
-              <div class="bilona-step-card__image">
-                <img src="{{ process_image | asset_url }}" alt="{{ label | escape }}" loading="lazy">
-              </div>
-              <div class="bilona-step-card__content">
-                <h3>{{ label }}</h3>
-                <p>{{ desc }}</p>
-              </div>
-            </article>
-          {% endfor %}
-        {% else %}
-          {% assign process_steps = "bilona-milking.png|Fresh A2 Cow & Buffalo Milk|Fresh milk comes from our own farm-raised cows and buffaloes.,bilona-heating.png|Gentle Heating of Milk|Milk is slowly warmed over fire to prepare it for natural fermentation.,bilona-curd.png|Natural Curd Formation|The milk is set into curd naturally and gives ghee its depth and aroma.,bilona-churning.png|Bilona Method Churning|Curd is hand-churned in a wooden bilona to separate rich butter.,bilona-ghee.png|Butter Heating|Butter is gently heated until it transforms into golden aromatic ghee." | split: "," %}
-          {% for step in process_steps %}
-            {% assign parts = step | split: "|" %}
-            <article class="bilona-step-card fade-in" style="--step-delay:{{ forloop.index0 | times: 0.12 }}s;">
-              <div class="bilona-step-card__number">{{ forloop.index }}</div>
-              <div class="bilona-step-card__image">
-                <img src="{{ parts[0] | asset_url }}" alt="{{ parts[1] | escape }}" loading="lazy">
-              </div>
-              <div class="bilona-step-card__content">
-                <h3>{{ parts[1] }}</h3>
-                <p>{{ parts[2] }}</p>
-              </div>
-            </article>
-          {% endfor %}
-        {% endif %}
-      </div>
+    <!-- ROW 1: Steps 1 → 2 → 3 (left to right) -->
+    <div class="bilona-grid">
 
-      <div class="bilona-process-result">
-        <div class="bilona-process-result__label">Aromatic, nutrient-rich, and easy to digest</div>
-        <div class="bilona-process-jar">
-          <span class="bilona-process-jar__lid"></span>
-          <span class="bilona-process-jar__body"></span>
-          <span class="bilona-process-jar__shine"></span>
+      <div class="bilona-card" data-step="1">
+        <div class="bilona-card__img-wrap">
+          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Fresh A2 Milk" class="bilona-card__img" style="object-position:17% 36%;">
+          <div class="bilona-card__num">1</div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title">Fresh A2 Milk</h3>
+          <p class="bilona-card__desc">Sourced every morning from our A2 cows & buffaloes at the farm</p>
         </div>
       </div>
+
+      <div class="bilona-h-arrow">
+        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="bilona-card" data-step="2">
+        <div class="bilona-card__img-wrap">
+          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Gentle Heating" class="bilona-card__img" style="object-position:50% 36%;">
+          <div class="bilona-card__num">2</div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title">Gentle Heating</h3>
+          <p class="bilona-card__desc">Milk is slowly warmed over a wood fire to retain all nutrients</p>
+        </div>
+      </div>
+
+      <div class="bilona-h-arrow">
+        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="bilona-card" data-step="3">
+        <div class="bilona-card__img-wrap">
+          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Curd Formation" class="bilona-card__img" style="object-position:83% 36%;">
+          <div class="bilona-card__num">3</div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title">Curd Formation</h3>
+          <p class="bilona-card__desc">Cooled milk is set with natural curd starter and left overnight</p>
+        </div>
+      </div>
+
+    </div><!-- /.bilona-grid row 1 -->
+
+    <!-- U-TURN CONNECTOR: Right side down → across left → arrow points to step 4 -->
+    <div class="bilona-uturn">
+      <svg viewBox="0 0 500 64" fill="none" preserveAspectRatio="none">
+        <!-- Vertical down on right, horizontal across, ending on left with down-arrow -->
+        <path d="M 492,4 L 492,46 Q 492,58 480,58 L 20,58 Q 8,58 8,46 L 8,62" stroke="#d4a574" stroke-width="2" stroke-dasharray="7 4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Down arrow at left exit pointing to step 4 -->
+        <polyline points="1,54 8,64 15,54" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Label -->
+        <text x="260" y="50" text-anchor="middle" font-size="11" fill="#a3a3a3" font-family="sans-serif">continues to step 4</text>
+      </svg>
     </div>
+
+    <!-- ROW 2: Steps 4 → 5 → 6 (left to right, same direction) -->
+    <div class="bilona-grid">
+
+      <div class="bilona-card" data-step="4">
+        <div class="bilona-card__img-wrap">
+          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Butter Heating" class="bilona-card__img" style="object-position:17% 72%;">
+          <div class="bilona-card__num">4</div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title">Butter Heating</h3>
+          <p class="bilona-card__desc">Butter is slow-cooked on low flame to separate the pure ghee</p>
+        </div>
+      </div>
+
+      <div class="bilona-h-arrow">
+        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div class="bilona-card" data-step="5">
+        <div class="bilona-card__img-wrap">
+          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Bilona Churning" class="bilona-card__img" style="object-position:50% 72%;">
+          <div class="bilona-card__num">5</div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title">Bilona Churning</h3>
+          <p class="bilona-card__desc">Curd is hand-churned bi-directionally with a wooden churner</p>
+        </div>
+      </div>
+
+      <div class="bilona-h-arrow">
+        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- Step 6: Pure Ghee — actual bottle photo + gold glow -->
+      <div class="bilona-card bilona-card--final" data-step="6">
+        <div class="bilona-card__img-wrap bilona-card__img-wrap--final">
+          <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="Pure A2 Cow Ghee" class="bilona-card__img bilona-card__img--bottle">
+          <div class="bilona-card__num bilona-card__num--final">6</div>
+          <div class="bilona-card__glow"></div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title bilona-card__title--final">Pure A2 Cow Ghee</h3>
+          <p class="bilona-card__desc">Golden, aromatic, nutrient-rich ghee ready for your family</p>
+        </div>
+      </div>
+
+    </div><!-- /.bilona-grid row 2 -->
+
+    <!-- Bottom result bar -->
+    <div class="bilona-result">
+      <span>🌿</span><span>Aromatic</span>
+      <span class="bilona-result__dot"></span>
+      <span>Nutrient-Rich</span>
+      <span class="bilona-result__dot"></span>
+      <span>Easy to Digest</span>
+      <span class="bilona-result__dot"></span>
+      <span>No Additives</span>
+      <span class="bilona-result__dot"></span>
+      <span>Zero Preservatives</span>
+    </div>
+
   </div>
 </section>
 
+<script>
+(function(){
+  var allItems = Array.from(document.querySelectorAll('.bilona-card, .bilona-h-arrow, .bilona-uturn, .bilona-result, .bilona-header'));
+  var header = document.querySelector('.bilona-header');
+  var result = document.querySelector('.bilona-result');
+  var cards = document.querySelectorAll('.bilona-card');
+  var arrows = document.querySelectorAll('.bilona-h-arrow');
+  var uturn = document.querySelector('.bilona-uturn');
+
+  function animateSequential() {
+    if(header) { setTimeout(function(){ header.classList.add('bilona-visible'); }, 0); }
+
+    // Row 1: cards 1,2,3 with arrows
+    var row1Cards = [cards[0], cards[1], cards[2]];
+    row1Cards.forEach(function(card, i) {
+      setTimeout(function() {
+        if(card) card.classList.add('bilona-visible');
+        if(arrows[i]) setTimeout(function(){ arrows[i].classList.add('bilona-visible'); }, 120);
+      }, 200 + i * 330);
+    });
+
+    // U-turn connector after row 1
+    setTimeout(function(){ if(uturn) uturn.classList.add('bilona-visible'); }, 200 + 3*330 + 100);
+
+    // Row 2: cards 4,5,6 with arrows
+    var row2Start = 200 + 3*330 + 400;
+    var row2Cards = [cards[3], cards[4], cards[5]];
+    row2Cards.forEach(function(card, i) {
+      setTimeout(function() {
+        if(card) card.classList.add('bilona-visible');
+        if(arrows[i+3]) setTimeout(function(){ arrows[i+3].classList.add('bilona-visible'); }, 120);
+      }, row2Start + i * 330);
+    });
+
+    // Result bar
+    setTimeout(function(){ if(result) result.classList.add('bilona-visible'); }, row2Start + 3*330 + 150);
+  }
+
+  var triggered = false;
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !triggered){
+        triggered = true;
+        animateSequential();
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.08 });
+  var section = document.querySelector('.bilona-section');
+  if(section) observer.observe(section);
+})();
+</script>
+
 {% schema %}
 {
-  "name": "Bilona Process",
+  "name": "Process Steps",
+  "settings": [],
   "max_blocks": 6,
   "blocks": [
     {
       "type": "step",
       "name": "Step",
       "settings": [
-        { "type": "text", "id": "label", "label": "Step Label", "default": "Fresh A2 Cow & Buffalo Milk" },
-        { "type": "textarea", "id": "description", "label": "Step Description", "default": "Fresh milk comes from our own farm-raised cows and buffaloes." }
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🐄" },
+        { "type": "text", "id": "label", "label": "Step Label", "default": "Step" }
       ]
     }
   ],
-  "presets": [{ "name": "Bilona Process", "blocks": [
-    { "type": "step", "settings": { "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
-    { "type": "step", "settings": { "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed over fire to prepare it for natural fermentation." } },
-    { "type": "step", "settings": { "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
-    { "type": "step", "settings": { "label": "Bilona Method Churning", "description": "Curd is hand-churned in a wooden bilona to separate rich butter." } },
-    { "type": "step", "settings": { "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } }
-  ]}]
+  "presets": [{ "name": "Process Steps" }]
 }
 {% endschema %}

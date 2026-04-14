@@ -3,6 +3,10 @@
   {% assign savings_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
 {% endif %}
 
+{% capture star_svg %}
+<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+{% endcapture %}
+
 <div class="product-card-wrap" data-category="{{ product.type | handleize }}" style="animation-delay:{{ index | times: 0.1 }}s;">
   <a href="{{ product.url }}" class="product-card fade-in">
     <div class="product-card__image">
@@ -19,18 +23,30 @@
       {% endif %}
     </div>
     <div class="product-card__body">
-      <div class="product-card__title">{{ product.title }}</div>
+      <h3 class="product-card__title">{{ product.title }}</h3>
+      <div class="product-card__rating">
+        <span class="product-card__stars">
+          {{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}
+        </span>
+        <span>(100+ reviews)</span>
+      </div>
       <div class="product-card__price-row">
         <span class="product-card__price">{{ product.price | money }}</span>
         {% if product.compare_at_price > product.price %}
           <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
         {% endif %}
       </div>
-      <div class="product-card__rating">
-        <span class="product-card__stars">★★★★★</span>
-        <span>(100+)</span>
-      </div>
-      <button class="product-card__btn" onclick="event.preventDefault();event.stopPropagation();addToCart('{{ product.variants.first.id }}',1)">Add to Cart</button>
+      {% if product.variants.size > 1 %}
+        <div class="product-card__weights">
+          {% for variant in product.variants limit: 4 %}
+            <span class="product-card__weight-chip">{{ variant.title }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <button class="product-card__btn" onclick="event.preventDefault();event.stopPropagation();addToCart('{{ product.variants.first.id }}',1)">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Add to Cart
+      </button>
     </div>
   </a>
 </div>

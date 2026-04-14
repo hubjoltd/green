@@ -3,20 +3,20 @@
 
   {% for block in section.blocks %}
     {% assign slide_img = block.settings.asset_image | default: 'a2-ghee-farm-banner.png' %}
+    {% assign accent_color = block.settings.accent | default: '#f5c842' %}
     <div class="hero-slide{% if forloop.first %} active{% endif %}"
          {{ block.shopify_attributes }}
-         style="background: linear-gradient(135deg, {{ block.settings.bg_from | default: '#0e3320' }} 0%, {{ block.settings.bg_to | default: '#1a4a30' }} 100%);">
+         style="background:linear-gradient(135deg,{{ block.settings.bg_from | default: '#0e3320' }} 0%,{{ block.settings.bg_to | default: '#1a4a30' }} 100%);">
       <div class="hero-pt">
         <div class="lg-row">
 
-          <!-- Left image panel -->
           <div class="hero-slide__left">
             {% if block.settings.image %}
               <img class="hero-slide__img" src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.title | default: 'Milk Crop Ghee' }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
             {% else %}
               <img class="hero-slide__img" src="{{ slide_img | asset_url }}" alt="{{ block.settings.title | default: 'Milk Crop Ghee' }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
             {% endif %}
-            <div class="hero-slide__tag">{{ block.settings.tag | default: 'BESTSELLER' }}</div>
+            <div class="hero-slide__tag" style="background:{{ accent_color }};color:#111;">{{ block.settings.tag | default: 'BESTSELLER' }}</div>
             <div class="rating-card-lg">
               <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.25rem;">
                 <span style="color:#facc15;font-size:0.8rem;">★★★★★</span>
@@ -27,34 +27,36 @@
             </div>
           </div>
 
-          <!-- Right content -->
           <div class="hero-slide__right">
             <div class="hero-content">
-              <div class="hero-badge" style="border:1px solid {{ block.settings.accent | default: '#f5c842' }}60;background:{{ block.settings.accent | default: '#f5c842' }}20;color:{{ block.settings.accent | default: '#f5c842' }};">
-                <span class="hero-badge__dot" style="background:{{ block.settings.accent | default: '#f5c842' }};animation:pulse 2s infinite;"></span>
+              <div class="hero-badge" style="border:1px solid rgba(245,200,66,0.4);background:rgba(245,200,66,0.15);color:{{ accent_color }};">
+                <span class="hero-badge__dot" style="background:{{ accent_color }};"></span>
                 {{ block.settings.badge | default: 'A2 Ghee — Direct from Farm' }}
               </div>
               <h1 class="hero-title">
                 <span class="hero-title__white">{{ block.settings.title | default: 'Pure A2 Cow' }}</span>
-                <span class="hero-title__gold" style="color:{{ block.settings.accent | default: '#f5c842' }};">{{ block.settings.title_highlight | default: 'Ghee' }}</span>
+                <span class="hero-title__gold" style="color:{{ accent_color }};">{{ block.settings.title_highlight | default: 'Ghee' }}</span>
               </h1>
               <div class="hero-subtitle">{{ block.settings.subtitle | default: "Mothiganapur's Finest" }}</div>
               <p class="hero-desc">{{ block.settings.description | default: "Milk Crop is a family-run dairy farm based in Mothiganapur. Every drop of milk comes only from our own farm-raised cows, made into ghee using the traditional bilona method." }}</p>
               <div class="hero-stats">
-                {% assign stats = block.settings.stats | default: '100%|A2 Milk,Bilona|Method,4.9★|Rated' %}
-                {% for stat_pair in stats | split: ',' %}
-                  {% assign parts = stat_pair | split: '|' %}
+                {% assign stats_str = block.settings.stats | default: '100%|A2 Milk,Bilona|Method,4.9★|Rated' %}
+                {% assign stat_items = stats_str | split: ',' %}
+                {% for stat_item in stat_items %}
+                  {% assign stat_parts = stat_item | split: '|' %}
                   <div>
-                    <div class="hero-stat__value" style="color:{{ block.settings.accent | default: '#f5c842' }};">{{ parts[0] }}</div>
-                    <div class="hero-stat__label">{{ parts[1] }}</div>
+                    <div class="hero-stat__value" style="color:{{ accent_color }};">{{ stat_parts[0] }}</div>
+                    <div class="hero-stat__label">{{ stat_parts[1] }}</div>
                   </div>
                 {% endfor %}
               </div>
               <div class="hero-ctas">
-                <a href="{{ block.settings.cta_link | default: routes.all_products_collection_url }}" class="btn-gold">
-                  {{ block.settings.cta_text | default: 'Shop A2 Cow Ghee' }} →
-                </a>
-                <a href="https://wa.me/{{ settings.whatsapp_number | default: '918096669552' }}?text={{ settings.whatsapp_message | default: 'Hi, I would like to order Milk Crop Ghee' | url_encode }}" target="_blank" rel="noopener" class="btn-outline-white">
+                {% if block.settings.cta_link != blank %}
+                  <a href="{{ block.settings.cta_link }}" class="btn-gold" style="background:{{ accent_color }};color:#111;">{{ block.settings.cta_text | default: 'Shop Now' }} →</a>
+                {% else %}
+                  <a href="{{ routes.all_products_collection_url }}" class="btn-gold" style="background:{{ accent_color }};color:#111;">{{ block.settings.cta_text | default: 'Shop Now' }} →</a>
+                {% endif %}
+                <a href="https://wa.me/918096669552" target="_blank" rel="noopener" class="btn-outline-white">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                   WhatsApp
                 </a>
@@ -66,7 +68,6 @@
       </div>
     </div>
   {% else %}
-    <!-- Default slide shown when no blocks are configured -->
     <div class="hero-slide active" style="background:linear-gradient(135deg,#0e3320 0%,#1a4a30 100%);">
       <div class="hero-pt">
         <div class="lg-row">
@@ -85,7 +86,7 @@
           <div class="hero-slide__right">
             <div class="hero-content">
               <div class="hero-badge" style="border:1px solid rgba(245,200,66,0.4);background:rgba(245,200,66,0.15);color:#f5c842;">
-                <span class="hero-badge__dot" style="background:#f5c842;animation:pulse 2s infinite;"></span>
+                <span class="hero-badge__dot" style="background:#f5c842;"></span>
                 A2 Ghee — Direct from Farm
               </div>
               <h1 class="hero-title">
@@ -101,7 +102,7 @@
               </div>
               <div class="hero-ctas">
                 <a href="{{ routes.all_products_collection_url }}" class="btn-gold">Shop A2 Cow Ghee →</a>
-                <a href="https://wa.me/{{ settings.whatsapp_number | default: '918096669552' }}" target="_blank" rel="noopener" class="btn-outline-white">
+                <a href="https://wa.me/918096669552" target="_blank" rel="noopener" class="btn-outline-white">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                   WhatsApp
                 </a>
@@ -113,11 +114,9 @@
     </div>
   {% endfor %}
 
-  <!-- Nav arrows (hidden when only 1 slide) -->
   <button class="hero-nav-btn hero-nav-btn--prev" aria-label="Previous slide">&#8592;</button>
   <button class="hero-nav-btn hero-nav-btn--next" aria-label="Next slide">&#8594;</button>
 
-  <!-- Dots -->
   <div class="hero-dots">
     {% for block in section.blocks %}
       <button class="hero-dot{% if forloop.first %} active{% endif %}" aria-label="Go to slide {{ forloop.index }}"></button>
@@ -126,21 +125,11 @@
     {% endfor %}
   </div>
 
-  <!-- Scroll hint (desktop only) -->
   <div class="hero-scroll-hint">
     <span class="hero-scroll-hint__text">Scroll</span>
     <svg class="hero-scroll-hint__arrow" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
   </div>
 </section>
-
-<style>
-@media (min-width: 1024px) {
-  .hero-pt .lg-row { flex-direction: row !important; }
-  .hero-slide__left { height: 100% !important; width: 52% !important; }
-  .hero-slide__right { flex: 1; height: 100%; overflow-y: auto; }
-}
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
-</style>
 
 {% schema %}
 {
@@ -151,20 +140,20 @@
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Slide Image", "info": "Upload an image. If empty, the built-in asset image below is used." },
-        { "type": "text", "id": "asset_image", "label": "Built-in Asset Image Filename", "info": "Filename of a bundled theme asset, e.g. a2-ghee-farm-banner.png. Used only when no image is uploaded above.", "default": "a2-ghee-farm-banner.png" },
+        { "type": "image_picker", "id": "image", "label": "Slide Image" },
+        { "type": "text", "id": "asset_image", "label": "Built-in Asset Filename", "default": "a2-ghee-farm-banner.png" },
         { "type": "text", "id": "tag", "label": "Tag Ribbon", "default": "BESTSELLER" },
         { "type": "text", "id": "badge", "label": "Badge Text", "default": "A2 Ghee — Direct from Farm" },
         { "type": "text", "id": "title", "label": "Title Line 1 (White)", "default": "Pure A2 Cow" },
         { "type": "text", "id": "title_highlight", "label": "Title Line 2 (Gold)", "default": "Ghee" },
         { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Mothiganapur's Finest" },
         { "type": "textarea", "id": "description", "label": "Description", "default": "Milk Crop is a family-run dairy farm based in Mothiganapur. Every drop of milk comes only from our own farm-raised cows, made into ghee using the traditional bilona method." },
-        { "type": "text", "id": "stats", "label": "Stats (value|label, comma-separated)", "default": "100%|A2 Milk,Bilona|Method,4.9★|Rated" },
+        { "type": "text", "id": "stats", "label": "Stats (value|label, comma-separated)", "default": "100%|A2 Milk,Bilona|Method,4.9|Rated" },
         { "type": "text", "id": "cta_text", "label": "Button Text", "default": "Shop Now" },
         { "type": "url", "id": "cta_link", "label": "Button Link" },
         { "type": "color", "id": "bg_from", "label": "Background Start Color", "default": "#0e3320" },
         { "type": "color", "id": "bg_to", "label": "Background End Color", "default": "#1a4a30" },
-        { "type": "color", "id": "accent", "label": "Accent Color (Gold)", "default": "#f5c842" }
+        { "type": "color", "id": "accent", "label": "Accent Color", "default": "#f5c842" }
       ]
     }
   ],
@@ -182,7 +171,7 @@
             "subtitle": "Mothiganapur's Finest",
             "description": "Milk Crop is a family-run dairy farm based in Mothiganapur. Every drop of milk comes only from our own farm-raised cows, made into ghee using the traditional bilona method.",
             "cta_text": "Shop A2 Cow Ghee",
-            "stats": "100%|A2 Milk,Bilona|Method,4.9★|Rated",
+            "stats": "100%|A2 Milk,Bilona|Method,4.9|Rated",
             "tag": "BESTSELLER",
             "bg_from": "#0e3320",
             "bg_to": "#1a4a30",
@@ -193,10 +182,10 @@
           "type": "slide",
           "settings": {
             "asset_image": "a2-ghee-hero.png",
-            "badge": "Pure & Natural",
+            "badge": "Pure and Natural",
             "title": "A2 Ghee",
             "title_highlight": "Farm Fresh",
-            "subtitle": "Small Batch • Bilona Churned",
+            "subtitle": "Small Batch, Bilona Churned",
             "description": "Our ghee is prepared in small batches using the traditional bilona method — pure, slow, and honest. No shortcuts, no additives. Just real ghee the way your grandmother made it.",
             "cta_text": "Shop Now",
             "stats": "2x|Richer,Zero|Additives,Daily|Fresh",
@@ -210,13 +199,13 @@
           "type": "slide",
           "settings": {
             "asset_image": "buffalo-ghee-banner.png",
-            "badge": "Pure & Rich",
+            "badge": "Pure and Rich",
             "title": "A2 Buffalo",
             "title_highlight": "Ghee",
-            "subtitle": "Dense • Creamy • Authentic",
+            "subtitle": "Dense, Creamy, Authentic",
             "description": "Our A2 Buffalo Ghee is made from pure buffalo milk using the traditional bilona method. Rich in flavor, dense in texture — the choice of connoisseurs.",
             "cta_text": "Shop Buffalo Ghee",
-            "stats": "Pure|Buffalo,Bilona|Method,4.8★|Rated",
+            "stats": "Pure|Buffalo,Bilona|Method,4.8|Rated",
             "tag": "NEW",
             "bg_from": "#0a2a0a",
             "bg_to": "#1a4a1a",

@@ -17,7 +17,7 @@
 
       <!-- Desktop Nav -->
       <nav class="header-nav" aria-label="Main navigation">
-        {% if section.settings.main_menu != blank and linklists[section.settings.main_menu].links.size > 0 %}
+        {% if section.settings.main_menu != blank and linklists[section.settings.main_menu].links.size >= 4 %}
           {% for link in linklists[section.settings.main_menu].links %}
             <a href="{{ link.url }}"{% if link.active %} class="active"{% endif %}>{{ link.title }}</a>
           {% endfor %}
@@ -58,7 +58,7 @@
 
   <!-- Mobile Nav -->
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    {% if section.settings.main_menu != blank and linklists[section.settings.main_menu].links.size > 0 %}
+    {% if section.settings.main_menu != blank and linklists[section.settings.main_menu].links.size >= 4 %}
       {% for link in linklists[section.settings.main_menu].links %}
         <a href="{{ link.url }}">{{ link.title }}</a>
       {% endfor %}

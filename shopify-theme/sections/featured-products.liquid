@@ -8,7 +8,6 @@
 
     {% assign products_limit = section.settings.products_limit | default: 4 %}
     {% assign selected_collection = collections[section.settings.collection] %}
-    {% assign products_to_show = nil %}
 
     <div
       class="products-grid mc-backend-products"
@@ -19,116 +18,140 @@
     ></div>
 
     <div class="mc-backend-products-loading" data-mc-backend-loading style="display:none;text-align:center;padding:2rem;color:var(--color-text-muted);">
-      Loading products from admin panel...
+      Loading products...
     </div>
 
     <div data-mc-products-fallback>
     {% if selected_collection and selected_collection.products_count > 0 %}
-      {% assign products_to_show = selected_collection.products %}
-    {% elsif collections.all.products_count > 0 %}
-      {% assign products_to_show = collections.all.products %}
-    {% endif %}
-
-    {% if products_to_show %}
       <div class="products-grid">
-        {% for product in products_to_show limit: products_limit %}
+        {% for product in selected_collection.products limit: products_limit %}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {% endfor %}
+      </div>
+    {% elsif collections.all.products_count > 0 %}
+      <div class="products-grid">
+        {% for product in collections.all.products limit: products_limit %}
           {% render 'product-card', product: product, index: forloop.index0 %}
         {% endfor %}
       </div>
     {% else %}
-      <!-- Static fallback product cards — shown until real Shopify products are added -->
+      <!-- Static fallback cards — shown until real Shopify products are added -->
+      {% capture star_svg %}<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" style="width:13px;height:13px;flex-shrink:0;"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>{% endcapture %}
+      {% assign five_stars = star_svg | append: star_svg | append: star_svg | append: star_svg | append: star_svg %}
+
       <div class="products-grid">
 
-        <!-- A2 Cow Ghee - 500ml -->
-        <div class="product-card-wrap" data-category="ghee">
-          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;">
+        <div class="product-card-wrap">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in">
             <div class="product-card__image">
               <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="A2 Cow Ghee 500ml" loading="lazy">
               <span class="product-card__badge product-card__badge--off">37% OFF</span>
-              <span class="product-card__badge" style="top:2.25rem;background:#1a4a30;">BESTSELLER</span>
+              <span class="product-card__badge product-card__badge--featured">BESTSELLER</span>
             </div>
             <div class="product-card__body">
-              <div class="product-card__title">A2 Cow Ghee</div>
-              <div class="product-card__subtitle">Milk Crop Farm • Bilona Method</div>
+              <h3 class="product-card__title">A2 Cow Ghee</h3>
+              <div class="product-card__rating">
+                <span class="product-card__stars" style="display:inline-flex;gap:1px;">{{ five_stars }}</span>
+                <span>(500+ reviews)</span>
+              </div>
               <div class="product-card__price-row">
                 <span class="product-card__price">₹1,750</span>
                 <span class="product-card__price-compare">₹2,799</span>
               </div>
-              <div class="product-card__rating">
-                <span class="product-card__stars">★★★★★</span>
-                <span>4.9 (500+ reviews)</span>
+              <div class="product-card__weights">
+                <span class="product-card__weight-chip">100ml</span>
+                <span class="product-card__weight-chip">250ml</span>
+                <span class="product-card__weight-chip">500ml</span>
+                <span class="product-card__weight-chip">1000ml</span>
               </div>
-              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+              <div class="product-card__btn">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Add to Cart
+              </div>
             </div>
           </a>
         </div>
 
-        <!-- A2 Cow Ghee - 1000ml -->
-        <div class="product-card-wrap" data-category="ghee">
-          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;animation-delay:0.08s;">
+        <div class="product-card-wrap">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="animation-delay:0.08s;">
             <div class="product-card__image">
-              <img src="{{ 'a2-cow-ghee-2.jpg' | asset_url }}" alt="A2 Cow Ghee 1000ml" loading="lazy">
+              <img src="{{ 'a2-cow-ghee-2.jpg' | asset_url }}" alt="A2 Cow Ghee Family Pack" loading="lazy">
               <span class="product-card__badge product-card__badge--off">32% OFF</span>
-              <span class="product-card__badge" style="top:2.25rem;background:#1a4a30;">BESTSELLER</span>
+              <span class="product-card__badge product-card__badge--featured">BESTSELLER</span>
             </div>
             <div class="product-card__body">
-              <div class="product-card__title">A2 Cow Ghee — Family Pack</div>
-              <div class="product-card__subtitle">Milk Crop Farm • 1000ml</div>
+              <h3 class="product-card__title">A2 Cow Ghee — Family Pack</h3>
+              <div class="product-card__rating">
+                <span class="product-card__stars" style="display:inline-flex;gap:1px;">{{ five_stars }}</span>
+                <span>(300+ reviews)</span>
+              </div>
               <div class="product-card__price-row">
                 <span class="product-card__price">₹3,500</span>
                 <span class="product-card__price-compare">₹5,100</span>
               </div>
-              <div class="product-card__rating">
-                <span class="product-card__stars">★★★★★</span>
-                <span>4.9 (300+ reviews)</span>
+              <div class="product-card__weights">
+                <span class="product-card__weight-chip">1000ml</span>
               </div>
-              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+              <div class="product-card__btn">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Add to Cart
+              </div>
             </div>
           </a>
         </div>
 
-        <!-- A2 Buffalo Ghee - 500ml -->
-        <div class="product-card-wrap" data-category="ghee">
-          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;animation-delay:0.16s;">
+        <div class="product-card-wrap">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="animation-delay:0.16s;">
             <div class="product-card__image">
-              <img src="{{ 'a2-buffalo-ghee-product.jpg' | asset_url }}" alt="A2 Buffalo Ghee 500ml" loading="lazy">
+              <img src="{{ 'a2-buffalo-ghee-product.jpg' | asset_url }}" alt="A2 Buffalo Ghee" loading="lazy">
               <span class="product-card__badge product-card__badge--off">18% OFF</span>
             </div>
             <div class="product-card__body">
-              <div class="product-card__title">A2 Buffalo Ghee</div>
-              <div class="product-card__subtitle">Milk Crop Farm • Rich & Dense</div>
+              <h3 class="product-card__title">A2 Buffalo Ghee</h3>
+              <div class="product-card__rating">
+                <span class="product-card__stars" style="display:inline-flex;gap:1px;">{{ five_stars }}</span>
+                <span>(200+ reviews)</span>
+              </div>
               <div class="product-card__price-row">
                 <span class="product-card__price">₹1,499</span>
                 <span class="product-card__price-compare">₹1,849</span>
               </div>
-              <div class="product-card__rating">
-                <span class="product-card__stars">★★★★★</span>
-                <span>4.8 (200+ reviews)</span>
+              <div class="product-card__weights">
+                <span class="product-card__weight-chip">250ml</span>
+                <span class="product-card__weight-chip">500ml</span>
+                <span class="product-card__weight-chip">1000ml</span>
               </div>
-              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+              <div class="product-card__btn">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Add to Cart
+              </div>
             </div>
           </a>
         </div>
 
-        <!-- A2 Cow Ghee - 250ml Starter -->
-        <div class="product-card-wrap" data-category="ghee">
-          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;animation-delay:0.24s;">
+        <div class="product-card-wrap">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="animation-delay:0.24s;">
             <div class="product-card__image">
-              <img src="{{ 'a2-cow-ghee-3.jpg' | asset_url }}" alt="A2 Cow Ghee 250ml" loading="lazy">
+              <img src="{{ 'a2-cow-ghee-3.jpg' | asset_url }}" alt="A2 Cow Ghee Starter" loading="lazy">
               <span class="product-card__badge product-card__badge--off">32% OFF</span>
             </div>
             <div class="product-card__body">
-              <div class="product-card__title">A2 Cow Ghee — Starter</div>
-              <div class="product-card__subtitle">Milk Crop Farm • 250ml</div>
+              <h3 class="product-card__title">A2 Cow Ghee — Starter</h3>
+              <div class="product-card__rating">
+                <span class="product-card__stars" style="display:inline-flex;gap:1px;">{{ five_stars }}</span>
+                <span>(400+ reviews)</span>
+              </div>
               <div class="product-card__price-row">
                 <span class="product-card__price">₹875</span>
                 <span class="product-card__price-compare">₹1,299</span>
               </div>
-              <div class="product-card__rating">
-                <span class="product-card__stars">★★★★★</span>
-                <span>4.9 (400+ reviews)</span>
+              <div class="product-card__weights">
+                <span class="product-card__weight-chip">250ml</span>
               </div>
-              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+              <div class="product-card__btn">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                Add to Cart
+              </div>
             </div>
           </a>
         </div>
