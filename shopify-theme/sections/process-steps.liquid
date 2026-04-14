@@ -1,172 +1,325 @@
-<section class="bilona-section">
+<section class="bilona-section section-padding" style="background:var(--color-cream);">
   <div class="container">
-    <div class="text-center bilona-header">
+
+    <div class="text-center bilona-hdr">
       <span class="badge-green">Our Process</span>
       <h2 class="section-title" style="margin-top:0.75rem;">Traditional Bilona Method</h2>
       <p class="section-sub">The ancient way to pure, nutrient-rich ghee — from our farm to your table.</p>
     </div>
 
-    <!-- ROW 1: Steps 1 → 2 → 3 (left to right) -->
-    <div class="bilona-grid">
+    <div class="bilona-steps">
 
-      <div class="bilona-card" data-step="1">
-        <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-step1-milking.png' | asset_url }}" alt="Fresh A2 Milk" class="bilona-card__img" style="object-fit:cover;object-position:center;">
-          <div class="bilona-card__num">1</div>
+      <div class="bilona-step bilona-step--anim" data-step="1">
+        <div class="bilona-step__img-wrap">
+          <img src="{{ 'bilona-step1-milking.png' | asset_url }}" alt="Fresh A2 Milk" class="bilona-step__img">
+          <div class="bilona-step__num">1</div>
         </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title">Fresh A2 Milk</h3>
-          <p class="bilona-card__desc">Sourced every morning from our A2 cows & buffaloes at the farm</p>
-        </div>
+        <h3 class="bilona-step__title">Fresh A2 Milk</h3>
+        <p class="bilona-step__desc">Sourced daily from our own farm-raised A2 cows & buffaloes</p>
       </div>
 
-      <div class="bilona-h-arrow">
-        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+
+      <div class="bilona-step bilona-step--anim" data-step="2">
+        <div class="bilona-step__img-wrap">
+          <img src="{{ 'bilona-step2-heating.png' | asset_url }}" alt="Gentle Heating" class="bilona-step__img">
+          <div class="bilona-step__num">2</div>
+        </div>
+        <h3 class="bilona-step__title">Gentle Heating</h3>
+        <p class="bilona-step__desc">Milk slowly warmed over a wood fire to retain nutrients</p>
       </div>
 
-      <div class="bilona-card" data-step="2">
-        <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-step2-heating.png' | asset_url }}" alt="Gentle Heating" class="bilona-card__img" style="object-fit:cover;object-position:center;">
-          <div class="bilona-card__num">2</div>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+
+      <div class="bilona-step bilona-step--anim" data-step="3">
+        <div class="bilona-step__img-wrap">
+          <img src="{{ 'bilona-step3-curd.png' | asset_url }}" alt="Curd Formation" class="bilona-step__img">
+          <div class="bilona-step__num">3</div>
         </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title">Gentle Heating</h3>
-          <p class="bilona-card__desc">Milk is slowly warmed over a wood fire to retain all nutrients</p>
-        </div>
+        <h3 class="bilona-step__title">Curd Formation</h3>
+        <p class="bilona-step__desc">Cooled milk set overnight with natural curd starter</p>
       </div>
 
-      <div class="bilona-h-arrow">
-        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- Row break visible only on mobile -->
+      <div class="bilona-steps__break"></div>
+
+      <div class="bilona-step bilona-step--anim" data-step="4">
+        <div class="bilona-step__img-wrap">
+          <img src="{{ 'bilona-step4-churning.png' | asset_url }}" alt="Bilona Churning" class="bilona-step__img">
+          <div class="bilona-step__num">4</div>
+        </div>
+        <h3 class="bilona-step__title">Bilona Churning</h3>
+        <p class="bilona-step__desc">Curd hand-churned bi-directionally with a wooden churner</p>
       </div>
 
-      <div class="bilona-card" data-step="3">
-        <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-step3-curd.png' | asset_url }}" alt="Curd Formation" class="bilona-card__img" style="object-fit:cover;object-position:center;">
-          <div class="bilona-card__num">3</div>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+
+      <div class="bilona-step bilona-step--anim" data-step="5">
+        <div class="bilona-step__img-wrap">
+          <img src="{{ 'bilona-step5-butter.png' | asset_url }}" alt="Butter Heating" class="bilona-step__img">
+          <div class="bilona-step__num">5</div>
         </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title">Curd Formation</h3>
-          <p class="bilona-card__desc">Cooled milk is set with natural curd starter and left overnight</p>
-        </div>
+        <h3 class="bilona-step__title">Butter Heating</h3>
+        <p class="bilona-step__desc">Butter slow-cooked on low flame to separate pure ghee</p>
       </div>
 
-    </div><!-- /.bilona-grid row 1 -->
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
 
-    <!-- U-TURN CONNECTOR -->
-    <div class="bilona-uturn">
-      <svg viewBox="0 0 500 64" fill="none" preserveAspectRatio="none">
-        <path d="M 492,4 L 492,46 Q 492,58 480,58 L 20,58 Q 8,58 8,46 L 8,62" stroke="#d4a574" stroke-width="2" stroke-dasharray="7 4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="1,54 8,64 15,54" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="260" y="50" text-anchor="middle" font-size="11" fill="#a3a3a3" font-family="sans-serif">continues to step 4</text>
-      </svg>
-    </div>
-
-    <!-- ROW 2: Steps 4 → 5 → 6 -->
-    <div class="bilona-grid">
-
-      <div class="bilona-card" data-step="4">
-        <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-step4-churning.png' | asset_url }}" alt="Bilona Churning" class="bilona-card__img" style="object-fit:cover;object-position:center;">
-          <div class="bilona-card__num">4</div>
+      <div class="bilona-step bilona-step--anim bilona-step--final" data-step="6">
+        <div class="bilona-step__img-wrap bilona-step__img-wrap--final">
+          <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="Pure A2 Cow Ghee" class="bilona-step__img bilona-step__img--bottle">
+          <div class="bilona-step__num bilona-step__num--final">6</div>
         </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title">Bilona Churning</h3>
-          <p class="bilona-card__desc">Curd is hand-churned bi-directionally with a wooden churner</p>
-        </div>
+        <h3 class="bilona-step__title bilona-step__title--final">Pure A2 Ghee ✨</h3>
+        <p class="bilona-step__desc">Golden, aromatic, nutrient-rich ghee for your family</p>
       </div>
 
-      <div class="bilona-h-arrow">
-        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+    </div><!-- /.bilona-steps -->
 
-      <div class="bilona-card" data-step="5">
-        <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-step5-butter.png' | asset_url }}" alt="Butter Heating" class="bilona-card__img" style="object-fit:cover;object-position:center;">
-          <div class="bilona-card__num">5</div>
-        </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title">Butter Heating</h3>
-          <p class="bilona-card__desc">Butter is slow-cooked on low flame to separate the pure ghee</p>
-        </div>
-      </div>
-
-      <div class="bilona-h-arrow">
-        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-
-      <!-- Step 6: Pure Ghee -->
-      <div class="bilona-card bilona-card--final" data-step="6">
-        <div class="bilona-card__img-wrap bilona-card__img-wrap--final">
-          <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="Pure A2 Cow Ghee" class="bilona-card__img bilona-card__img--bottle">
-          <div class="bilona-card__num bilona-card__num--final">6</div>
-          <div class="bilona-card__glow"></div>
-        </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title bilona-card__title--final">Pure A2 Cow Ghee</h3>
-          <p class="bilona-card__desc">Golden, aromatic, nutrient-rich ghee ready for your family</p>
-        </div>
-      </div>
-
-    </div><!-- /.bilona-grid row 2 -->
-
-    <!-- Bottom result bar -->
-    <div class="bilona-result">
-      <span>🌿</span><span>Aromatic</span>
-      <span class="bilona-result__dot"></span>
+    <div class="bilona-tagline bilona-step--anim">
+      <span>🌿 Aromatic</span>
+      <span class="bilona-dot"></span>
       <span>Nutrient-Rich</span>
-      <span class="bilona-result__dot"></span>
+      <span class="bilona-dot"></span>
       <span>Easy to Digest</span>
-      <span class="bilona-result__dot"></span>
-      <span>No Additives</span>
-      <span class="bilona-result__dot"></span>
-      <span>Zero Preservatives</span>
+      <span class="bilona-dot"></span>
+      <span>Zero Additives</span>
+      <span class="bilona-dot"></span>
+      <span>No Preservatives</span>
     </div>
 
   </div>
 </section>
 
+<style>
+/* ---- Bilona Process Steps (no boxes) ---- */
+.bilona-hdr { margin-bottom: 3rem; }
+
+.bilona-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  row-gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.bilona-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 140px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .bilona-step { width: 120px; }
+}
+
+.bilona-step__img-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 0.875rem;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+  border: 3px solid #fff;
+  background: #fff;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s;
+}
+
+@media (max-width: 640px) {
+  .bilona-step__img-wrap { width: 100px; height: 100px; }
+}
+
+.bilona-step__img-wrap:hover {
+  transform: scale(1.07) translateY(-4px);
+  box-shadow: 0 16px 40px rgba(26,74,48,0.22);
+}
+
+.bilona-step__img-wrap--final {
+  border-color: #fde68a;
+  box-shadow: 0 8px 36px rgba(245,200,66,0.35);
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+}
+
+.bilona-step__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.bilona-step__img--bottle {
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.bilona-step__img-wrap:hover .bilona-step__img {
+  transform: scale(1.06);
+}
+
+.bilona-step__num {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-dark-green);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  font-family: var(--font-primary);
+  z-index: 2;
+}
+
+.bilona-step__num--final {
+  background: #d97706;
+}
+
+.bilona-step__title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-dark-green);
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+
+.bilona-step__title--final {
+  color: #b45309;
+}
+
+.bilona-step__desc {
+  font-size: 0.72rem;
+  color: #6b7280;
+  line-height: 1.5;
+  max-width: 120px;
+}
+
+/* Arrow connectors */
+.bilona-step__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #d1d5db;
+  margin: 0 -4px;
+  margin-top: -60px;
+  padding: 0 2px;
+  flex-shrink: 0;
+  font-weight: 300;
+  letter-spacing: -2px;
+  height: 120px;
+}
+
+@media (max-width: 640px) {
+  .bilona-step__arrow { font-size: 1.1rem; margin: 0 -6px; margin-top: -50px; height: 100px; }
+}
+
+/* Hide arrows when they wrap to 2nd row on mobile */
+.bilona-steps__break {
+  display: none;
+  width: 100%;
+  height: 0;
+}
+
+/* Tagline */
+.bilona-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--color-dark-green);
+  border-radius: 9999px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bilona-tagline span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a7f3d0;
+}
+
+.bilona-tagline span:first-child {
+  color: #fff;
+}
+
+.bilona-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #4ade80 !important;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* ---- Sequential reveal animation ---- */
+.bilona-step--anim {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1);
+}
+
+.bilona-step--anim.bilona-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Active step pulse while waiting */
+@keyframes bilona-pulse {
+  0%, 100% { box-shadow: 0 8px 28px rgba(0,0,0,0.13); }
+  50% { box-shadow: 0 8px 32px rgba(26,74,48,0.30); }
+}
+
+.bilona-step.bilona-in .bilona-step__img-wrap {
+  animation: bilona-pulse 2.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.bilona-step.bilona-in .bilona-step__img-wrap:hover {
+  animation: none;
+}
+</style>
+
 <script>
 (function(){
-  var allItems = Array.from(document.querySelectorAll('.bilona-card, .bilona-h-arrow, .bilona-uturn, .bilona-result, .bilona-header'));
-  var header = document.querySelector('.bilona-header');
-  var result = document.querySelector('.bilona-result');
-  var cards = document.querySelectorAll('.bilona-card');
-  var arrows = document.querySelectorAll('.bilona-h-arrow');
-  var uturn = document.querySelector('.bilona-uturn');
+  var elems = document.querySelectorAll('.bilona-step--anim');
+  var triggered = false;
 
-  function animateSequential() {
-    if(header) { setTimeout(function(){ header.classList.add('bilona-visible'); }, 0); }
-    var row1Cards = [cards[0], cards[1], cards[2]];
-    row1Cards.forEach(function(card, i) {
+  function animateIn() {
+    if (triggered) return;
+    triggered = true;
+    elems.forEach(function(el, i) {
       setTimeout(function() {
-        if(card) card.classList.add('bilona-visible');
-        if(arrows[i]) setTimeout(function(){ arrows[i].classList.add('bilona-visible'); }, 120);
-      }, 200 + i * 330);
+        el.classList.add('bilona-in');
+      }, i * 160);
     });
-    setTimeout(function(){ if(uturn) uturn.classList.add('bilona-visible'); }, 200 + 3*330 + 100);
-    var row2Start = 200 + 3*330 + 400;
-    var row2Cards = [cards[3], cards[4], cards[5]];
-    row2Cards.forEach(function(card, i) {
-      setTimeout(function() {
-        if(card) card.classList.add('bilona-visible');
-        if(arrows[i+3]) setTimeout(function(){ arrows[i+3].classList.add('bilona-visible'); }, 120);
-      }, row2Start + i * 330);
-    });
-    setTimeout(function(){ if(result) result.classList.add('bilona-visible'); }, row2Start + 3*330 + 150);
   }
 
-  var triggered = false;
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting && !triggered){
-        triggered = true;
-        animateSequential();
-        observer.disconnect();
-      }
-    });
-  }, { threshold: 0.08 });
   var section = document.querySelector('.bilona-section');
-  if(section) observer.observe(section);
+  if (!section) return;
+
+  var observer = new IntersectionObserver(function(entries) {
+    if (entries[0].isIntersecting) {
+      animateIn();
+      observer.disconnect();
+    }
+  }, { threshold: 0.08 });
+
+  observer.observe(section);
 })();
 </script>
 
@@ -174,17 +327,6 @@
 {
   "name": "Process Steps",
   "settings": [],
-  "max_blocks": 6,
-  "blocks": [
-    {
-      "type": "step",
-      "name": "Step",
-      "settings": [
-        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🐄" },
-        { "type": "text", "id": "label", "label": "Step Label", "default": "Step" }
-      ]
-    }
-  ],
   "presets": [{ "name": "Process Steps" }]
 }
 {% endschema %}
