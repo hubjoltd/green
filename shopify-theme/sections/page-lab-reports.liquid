@@ -1,106 +1,117 @@
 <div class="lab-page">
   <div class="lab-hero">
     <div class="container">
-      <span class="badge-green lab-hero__badge">🔬 Third-Party Verified</span>
+      <span class="badge-green lab-hero__badge">🔬 NABL Accredited — MCAL Verified</span>
       <h1 class="section-title">Lab Test Reports</h1>
-      <p class="section-sub">Every batch of Milk Crop Ghee is tested by FSSAI-certified independent laboratories. We publish all our reports here — because purity should be proven, not just promised.</p>
+      <p class="section-sub">Every batch of Milk Crop Ghee is independently tested by Macana Analytical Laboratory Pvt. Ltd. — NABL Accredited, ISO 9001:2015 Certified. We publish every report so purity is proven, not just promised.</p>
     </div>
   </div>
 
   <div class="container lab-page__inner">
 
-    <!-- Trust badges row -->
+    <!-- Trust badges -->
     <div class="lab-cards-grid">
       <div class="lab-card">
         <img src="{{ 'fssai-logo.svg' | asset_url }}" alt="FSSAI" class="lab-card__logo" loading="lazy">
-        <h3>FSSAI Certified</h3>
-        <p>Food safety compliant</p>
+        <h3>FSSAI Compliant</h3>
+        <p>All tests per FSSAI/BIS limits</p>
       </div>
-      <div class="lab-card"><div class="lab-card__icon">🔬</div><h3>3rd Party Tested</h3><p>Independent labs only</p></div>
-      <div class="lab-card"><div class="lab-card__icon">✅</div><h3>100% Transparent</h3><p>All reports public</p></div>
+      <div class="lab-card">
+        <div class="lab-card__icon">🏅</div>
+        <h3>NABL Accredited</h3>
+        <p>ISO 9001:2015 Certified Lab</p>
+      </div>
+      <div class="lab-card">
+        <div class="lab-card__icon">✅</div>
+        <h3>100% Transparent</h3>
+        <p>Full reports published</p>
+      </div>
     </div>
 
-    <!-- ===== 2 LAB REPORTS ===== -->
+    <!-- ===== 2 REAL LAB REPORTS ===== -->
     <div class="lab-reports-grid">
 
-      <!-- Report 1: A2 Cow Ghee -->
+      <!-- Report 1: Cow Ghee — MCAL/2026/1169-B -->
       <article class="lab-report-card lab-report-card--enhanced">
-        <div class="lab-report-card__preview">
-          <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="A2 Cow Ghee" loading="lazy">
-          <div class="lab-report-card__preview-badge">🔬 Lab Verified</div>
-        </div>
+        <button class="lab-report-card__preview" onclick="openLabReport('{{ 'lab-report-cow-ghee.jpg' | asset_url }}', 'A2 Cow Ghee — Lab Report')" aria-label="View full Cow Ghee lab report">
+          <img src="{{ 'lab-report-cow-ghee.jpg' | asset_url }}" alt="Cow Ghee MCAL Lab Report" loading="lazy">
+          <div class="lab-report-card__preview-overlay">
+            <span class="lab-report-card__preview-zoom">🔍 Tap to view full report</span>
+          </div>
+          <div class="lab-report-card__preview-badge">Reg. MCAL/2026/1169-B</div>
+        </button>
         <div class="lab-report-card__content">
           <div class="lab-report-card__top">
-            <div class="lab-report-card__logo">
-              <img src="{{ 'fssai-logo.svg' | asset_url }}" alt="FSSAI" loading="lazy">
+            <div class="lab-report-card__logo lab-report-card__logo--mcal">
+              <span class="lab-mcal-badge">MCAL</span>
             </div>
             <div class="lab-report-card__body">
               <div class="lab-report-card__title-row">
-                <h3>A2 Cow Ghee — FSSAI Lab Test</h3>
-                <span class="lab-report-card__verified">✓ Verified</span>
+                <h3>A2 Cow Ghee — Nutritional Test</h3>
+                <span class="lab-report-card__verified">✓ All Clear</span>
               </div>
-              <p>Complete purity & quality test report for Milk Crop A2 Gir Cow Ghee. Covers free fatty acid, moisture, Reichert-Meissl value, butyro-refractometer reading & adulteration screening.</p>
+              <p>Tested by <strong>Macana Analytical Laboratory Pvt. Ltd.</strong>, Hyderabad. NABL Accredited · ISO 9001:2015 Certified.</p>
               <div class="lab-report-card__meta">
-                <span>🏢 FSSAI Certified Lab</span>
-                <span>📅 April 2026</span>
-                <span>🧪 Batch Tested</span>
-              </div>
-              <div class="lab-report-card__params">
-                <div class="lab-report-param"><span class="lab-report-param__label">Purity</span><span class="lab-report-param__val lab-report-param__val--pass">100% Pure</span></div>
-                <div class="lab-report-param"><span class="lab-report-param__label">Adulterants</span><span class="lab-report-param__val lab-report-param__val--pass">None Detected</span></div>
-                <div class="lab-report-param"><span class="lab-report-param__label">Moisture</span><span class="lab-report-param__val lab-report-param__val--pass">≤ 0.3%</span></div>
-                <div class="lab-report-param"><span class="lab-report-param__label">Free Fatty Acid</span><span class="lab-report-param__val lab-report-param__val--pass">Within Limit</span></div>
+                <span>📅 Issued: 06-Apr-2026</span>
+                <span>🏢 MCAL, Telangana</span>
               </div>
             </div>
           </div>
-          <div class="lab-report-card__actions">
-            <a href="https://wa.me/{{ settings.whatsapp_number | default: '919391585289' }}?text={{ 'Hi, please share the lab report for A2 Cow Ghee.' | url_encode }}" target="_blank" rel="noopener" class="lab-report-card__btn lab-report-card__btn--whatsapp">
-              💬 Request Full Report on WhatsApp
-            </a>
+          <div class="lab-report-card__params">
+            <div class="lab-report-param"><span class="lab-report-param__label">Energy</span><span class="lab-report-param__val lab-report-param__val--pass">897 kcal/100g</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Total Fat</span><span class="lab-report-param__val lab-report-param__val--pass">99.7g/100g ✓</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Moisture</span><span class="lab-report-param__val lab-report-param__val--pass">0.3g (≤0.5)</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Vitamin A</span><span class="lab-report-param__val lab-report-param__val--pass">700 μg ✓</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Trans Fat</span><span class="lab-report-param__val lab-report-param__val--pass">3.0g (&lt;5.0)</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Adulterants</span><span class="lab-report-param__val lab-report-param__val--pass">None Detected</span></div>
           </div>
+          <button class="lab-report-card__view-btn" onclick="openLabReport('{{ 'lab-report-cow-ghee.jpg' | asset_url }}', 'A2 Cow Ghee — Lab Report MCAL/2026/1169-B')">
+            🔍 View Full Lab Report
+          </button>
         </div>
       </article>
 
-      <!-- Report 2: A2 Buffalo Ghee -->
+      <!-- Report 2: Buffalo Ghee — MCAL/2026/1169-A -->
       <article class="lab-report-card lab-report-card--enhanced">
-        <div class="lab-report-card__preview">
-          <img src="{{ 'a2-buffalo-ghee-product.jpg' | asset_url }}" alt="A2 Buffalo Ghee" loading="lazy">
-          <div class="lab-report-card__preview-badge">🔬 Lab Verified</div>
-        </div>
+        <button class="lab-report-card__preview" onclick="openLabReport('{{ 'lab-report-buffalo-ghee.jpg' | asset_url }}', 'A2 Buffalo Ghee — Lab Report')" aria-label="View full Buffalo Ghee lab report">
+          <img src="{{ 'lab-report-buffalo-ghee.jpg' | asset_url }}" alt="Buffalo Ghee MCAL Lab Report" loading="lazy">
+          <div class="lab-report-card__preview-overlay">
+            <span class="lab-report-card__preview-zoom">🔍 Tap to view full report</span>
+          </div>
+          <div class="lab-report-card__preview-badge">Reg. MCAL/2026/1169-A</div>
+        </button>
         <div class="lab-report-card__content">
           <div class="lab-report-card__top">
-            <div class="lab-report-card__logo">
-              <img src="{{ 'fssai-logo.svg' | asset_url }}" alt="FSSAI" loading="lazy">
+            <div class="lab-report-card__logo lab-report-card__logo--mcal">
+              <span class="lab-mcal-badge">MCAL</span>
             </div>
             <div class="lab-report-card__body">
               <div class="lab-report-card__title-row">
-                <h3>A2 Buffalo Ghee — FSSAI Lab Test</h3>
-                <span class="lab-report-card__verified">✓ Verified</span>
+                <h3>A2 Buffalo Ghee — Nutritional Test</h3>
+                <span class="lab-report-card__verified">✓ All Clear</span>
               </div>
-              <p>Complete purity & quality test report for Milk Crop A2 Buffalo Ghee. Covers fat percentage, Reichert-Meissl value, polenske value, butyro-refractometer reading & adulteration test.</p>
+              <p>Tested by <strong>Macana Analytical Laboratory Pvt. Ltd.</strong>, Hyderabad. NABL Accredited · ISO 9001:2015 Certified.</p>
               <div class="lab-report-card__meta">
-                <span>🏢 FSSAI Certified Lab</span>
-                <span>📅 April 2026</span>
-                <span>🧪 Batch Tested</span>
-              </div>
-              <div class="lab-report-card__params">
-                <div class="lab-report-param"><span class="lab-report-param__label">Purity</span><span class="lab-report-param__val lab-report-param__val--pass">100% Pure</span></div>
-                <div class="lab-report-param"><span class="lab-report-param__label">Adulterants</span><span class="lab-report-param__val lab-report-param__val--pass">None Detected</span></div>
-                <div class="lab-report-param"><span class="lab-report-param__label">Fat Content</span><span class="lab-report-param__val lab-report-param__val--pass">≥ 99.7%</span></div>
-                <div class="lab-report-param"><span class="lab-report-param__label">R-M Value</span><span class="lab-report-param__val lab-report-param__val--pass">26–33</span></div>
+                <span>📅 Issued: 06-Apr-2026</span>
+                <span>🏢 MCAL, Telangana</span>
               </div>
             </div>
           </div>
-          <div class="lab-report-card__actions">
-            <a href="https://wa.me/{{ settings.whatsapp_number | default: '919391585289' }}?text={{ 'Hi, please share the lab report for A2 Buffalo Ghee.' | url_encode }}" target="_blank" rel="noopener" class="lab-report-card__btn lab-report-card__btn--whatsapp">
-              💬 Request Full Report on WhatsApp
-            </a>
+          <div class="lab-report-card__params">
+            <div class="lab-report-param"><span class="lab-report-param__label">Energy</span><span class="lab-report-param__val lab-report-param__val--pass">900 kcal/100g</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Total Fat</span><span class="lab-report-param__val lab-report-param__val--pass">99.8g/100g ✓</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Moisture</span><span class="lab-report-param__val lab-report-param__val--pass">0.2g (≤0.5)</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Vitamin A</span><span class="lab-report-param__val lab-report-param__val--pass">600 μg ✓</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Trans Fat</span><span class="lab-report-param__val lab-report-param__val--pass">4.0g (&lt;5.0)</span></div>
+            <div class="lab-report-param"><span class="lab-report-param__label">Adulterants</span><span class="lab-report-param__val lab-report-param__val--pass">None Detected</span></div>
           </div>
+          <button class="lab-report-card__view-btn" onclick="openLabReport('{{ 'lab-report-buffalo-ghee.jpg' | asset_url }}', 'A2 Buffalo Ghee — Lab Report MCAL/2026/1169-A')">
+            🔍 View Full Lab Report
+          </button>
         </div>
       </article>
 
     </div>
-    <!-- ===== END LAB REPORTS ===== -->
 
     {% if page.content != blank %}
       <div class="lab-page-content">{{ page.content }}</div>
@@ -109,7 +120,7 @@
     <div class="lab-bottom-cta">
       <div class="lab-bottom-cta__icon">🌿</div>
       <h2>Pure. Tested. Guaranteed.</h2>
-      <p>We believe in complete transparency. Questions about our testing process? We're happy to share the full reports on WhatsApp.</p>
+      <p>Both products independently tested and verified by NABL Accredited Macana Analytical Laboratory Pvt. Ltd. Zero adulterants detected — every single batch.</p>
       <a href="https://wa.me/{{ settings.whatsapp_number | default: '919391585289' }}?text={{ 'Hi! I have a question about your lab test reports.' | url_encode }}" target="_blank" rel="noopener">
         Ask Us on WhatsApp
       </a>
@@ -118,12 +129,31 @@
   </div>
 </div>
 
+<!-- ===== LAB REPORT LIGHTBOX ===== -->
+<div id="labReportModal" class="lab-modal" role="dialog" aria-modal="true" aria-label="Lab Report Viewer" style="display:none;">
+  <div class="lab-modal__backdrop" onclick="closeLabReport()"></div>
+  <div class="lab-modal__box">
+    <div class="lab-modal__header">
+      <span class="lab-modal__title" id="labModalTitle">Lab Report</span>
+      <button class="lab-modal__close" onclick="closeLabReport()" aria-label="Close">✕</button>
+    </div>
+    <div class="lab-modal__body">
+      <img id="labModalImg" src="" alt="Lab Report" class="lab-modal__img">
+    </div>
+    <div class="lab-modal__footer">
+      <span style="font-size:0.75rem;color:#9ca3af;">Macana Analytical Laboratory Pvt. Ltd. · NABL Accredited · ISO 9001:2015</span>
+      <a href="https://wa.me/{{ settings.whatsapp_number | default: '919391585289' }}?text={{ 'Hi, I would like more information about the lab test report.' | url_encode }}" target="_blank" rel="noopener" class="lab-modal__wa-btn">
+        💬 Ask on WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
 <style>
-/* Enhanced lab report card */
+/* ===== LAB REPORT ENHANCED CARD ===== */
 .lab-report-card--enhanced {
   display: flex;
   flex-direction: column;
-  gap: 0;
   overflow: hidden;
   border-radius: 1.5rem;
   border: 1px solid var(--color-amber-border);
@@ -132,42 +162,101 @@
   transition: box-shadow 0.25s, transform 0.25s;
 }
 .lab-report-card--enhanced:hover {
-  box-shadow: 0 12px 32px rgba(26,74,48,0.13);
+  box-shadow: 0 12px 36px rgba(26,74,48,0.13);
   transform: translateY(-3px);
 }
+
+/* Preview image (actual lab report) */
 .lab-report-card__preview {
   position: relative;
-  height: 180px;
+  display: block;
+  width: 100%;
+  height: 220px;
   overflow: hidden;
-  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  background: #f9fafb;
+  cursor: pointer;
+  border: none;
+  padding: 0;
 }
 .lab-report-card__preview img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 1.25rem;
-  transition: transform 0.4s ease;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.4s ease, filter 0.3s ease;
+  display: block;
 }
 .lab-report-card--enhanced:hover .lab-report-card__preview img {
-  transform: scale(1.05);
+  transform: scale(1.03);
+  filter: brightness(0.88);
+}
+.lab-report-card__preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26,74,48,0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+}
+.lab-report-card--enhanced:hover .lab-report-card__preview-overlay {
+  background: rgba(26,74,48,0.45);
+}
+.lab-report-card__preview-zoom {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.3s;
+  background: rgba(0,0,0,0.35);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  backdrop-filter: blur(4px);
+}
+.lab-report-card--enhanced:hover .lab-report-card__preview-zoom {
+  opacity: 1;
+  transform: translateY(0);
 }
 .lab-report-card__preview-badge {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  bottom: 0.65rem;
+  left: 0.65rem;
   background: var(--color-dark-green);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.25rem 0.65rem;
+  padding: 0.2rem 0.6rem;
   border-radius: 9999px;
+  letter-spacing: 0.02em;
 }
+
+/* Card content */
 .lab-report-card__content {
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
+.lab-report-card__logo--mcal {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.75rem;
+  background: var(--color-dark-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+}
+.lab-mcal-badge {
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+/* Param grid */
 .lab-report-card__params {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -188,54 +277,163 @@
   color: #9ca3af;
   font-weight: 500;
 }
-.lab-report-param__val {
-  font-size: 0.78rem;
-  font-weight: 800;
-}
+.lab-report-param__val { font-size: 0.78rem; font-weight: 800; }
 .lab-report-param__val--pass { color: #16a34a; }
-.lab-report-card__actions { margin-top: 1.25rem; }
-.lab-report-card__btn--whatsapp {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+/* View button */
+.lab-report-card__view-btn {
+  margin-top: 1.25rem;
   width: 100%;
   padding: 0.875rem 1rem;
-  background: #25d366;
+  background: var(--color-dark-green);
   color: #fff;
+  border: none;
   border-radius: 0.875rem;
   font-weight: 700;
   font-size: 0.875rem;
-  text-decoration: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
   transition: all 0.2s;
 }
-.lab-report-card__btn--whatsapp:hover {
-  background: #1fba59;
+.lab-report-card__view-btn:hover {
+  background: #145c32;
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(37,211,102,0.35);
+  box-shadow: 0 6px 18px rgba(26,74,48,0.3);
 }
+
+/* ===== LIGHTBOX MODAL ===== */
+.lab-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: labFadeIn 0.2s ease;
+}
+@keyframes labFadeIn { from { opacity:0; } to { opacity:1; } }
+.lab-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.lab-modal__box {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+  animation: labSlideUp 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+@keyframes labSlideUp { from { transform: translateY(24px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+.lab-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--color-dark-green);
+  flex-shrink: 0;
+}
+.lab-modal__title {
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.lab-modal__close {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  font-family: var(--font-primary);
+  flex-shrink: 0;
+}
+.lab-modal__close:hover { background: rgba(255,255,255,0.3); }
+.lab-modal__body {
+  overflow-y: auto;
+  flex: 1;
+  -webkit-overflow-scrolling: touch;
+}
+.lab-modal__img {
+  width: 100%;
+  display: block;
+}
+.lab-modal__footer {
+  padding: 0.875rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid #f3f4f6;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.lab-modal__wa-btn {
+  background: #25d366;
+  color: #fff;
+  padding: 0.5rem 1.1rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.lab-modal__wa-btn:hover { background: #1fba59; }
+
 @media (max-width: 640px) {
-  .lab-report-card__preview { height: 140px; }
-  .lab-report-card__content { padding: 1.25rem; }
+  .lab-report-card__preview { height: 180px; }
+  .lab-report-card__content { padding: 1.1rem; }
+  .lab-modal__box { max-height: 95vh; border-radius: 1rem; }
+  .lab-modal__footer { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 }
 </style>
+
+<script>
+function openLabReport(imgSrc, title) {
+  var modal = document.getElementById('labReportModal');
+  var img = document.getElementById('labModalImg');
+  var titleEl = document.getElementById('labModalTitle');
+  if (!modal || !img) return;
+  img.src = imgSrc;
+  if (titleEl) titleEl.textContent = title || 'Lab Report';
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLabReport() {
+  var modal = document.getElementById('labReportModal');
+  if (!modal) return;
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLabReport();
+});
+</script>
 
 {% schema %}
 {
   "name": "Lab Reports",
   "settings": [],
-  "blocks": [
-    {
-      "type": "report",
-      "name": "Report",
-      "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "FSSAI Lab Test" },
-        { "type": "textarea", "id": "description", "label": "Description" },
-        { "type": "text", "id": "issued_by", "label": "Issued by", "default": "FSSAI Certified Lab" },
-        { "type": "text", "id": "test_date", "label": "Test date", "default": "April 2026" },
-        { "type": "url", "id": "file_url", "label": "Report file URL" }
-      ]
-    }
-  ],
   "presets": [{ "name": "Lab Reports" }]
 }
 {% endschema %}
