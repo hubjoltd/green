@@ -8,28 +8,8 @@
 
   <div class="pd-layout">
 
-    <!-- LEFT: thumb strip + slider -->
+    <!-- GALLERY: main slider + thumbnails -->
     <div class="pd-gallery">
-
-      <!-- Vertical thumbnail strip -->
-      <div class="pd-thumbs" id="pdThumbs">
-        {% if product.media.size > 0 %}
-          {% for media in product.media %}
-            <button class="pd-thumb{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}">
-              <img src="{{ media.preview_image | image_url: width: 150 }}" alt="{{ product.title | escape }}" loading="lazy">
-              {% if media.media_type == 'video' or media.media_type == 'external_video' %}
-                <div class="pd-thumb__play">▶</div>
-              {% endif %}
-            </button>
-          {% endfor %}
-        {% elsif product.images.size > 0 %}
-          {% for image in product.images %}
-            <button class="pd-thumb{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}">
-              <img src="{{ image | image_url: width: 150 }}" alt="{{ product.title | escape }}" loading="lazy">
-            </button>
-          {% endfor %}
-        {% endif %}
-      </div>
 
       <!-- Main slider -->
       <div class="pd-slider-wrap">
@@ -40,7 +20,6 @@
               <div class="pd-slide{% if forloop.first %} active{% endif %}">
                 {% if media.media_type == 'image' %}
                   <img src="{{ media | image_url: width: 900 }}" alt="{{ media.alt | default: product.title | escape }}" class="pd-slide-img" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
-
                 {% elsif media.media_type == 'video' %}
                   <video class="pd-slide-video" autoplay muted loop playsinline
                     poster="{{ media.preview_image | image_url: width: 900 }}">
@@ -48,12 +27,10 @@
                       <source src="{{ source.url }}" type="{{ source.mime_type }}">
                     {% endfor %}
                   </video>
-
                 {% elsif media.media_type == 'external_video' %}
                   <iframe class="pd-slide-iframe"
                     src="{{ media.embed_url }}?autoplay=1&mute=1&loop=1&controls=0"
                     frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-
                 {% else %}
                   <img src="{{ media.preview_image | image_url: width: 900 }}" alt="{{ product.title | escape }}" class="pd-slide-img">
                 {% endif %}
@@ -101,6 +78,27 @@
         </div>
 
       </div><!-- /.pd-slider-wrap -->
+
+      <!-- Thumbnail strip — BELOW slider on mobile, LEFT on desktop -->
+      <div class="pd-thumbs" id="pdThumbs">
+        {% if product.media.size > 0 %}
+          {% for media in product.media %}
+            <button class="pd-thumb{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}">
+              <img src="{{ media.preview_image | image_url: width: 150 }}" alt="{{ product.title | escape }}" loading="lazy">
+              {% if media.media_type == 'video' or media.media_type == 'external_video' %}
+                <div class="pd-thumb__play">▶</div>
+              {% endif %}
+            </button>
+          {% endfor %}
+        {% elsif product.images.size > 0 %}
+          {% for image in product.images %}
+            <button class="pd-thumb{% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}">
+              <img src="{{ image | image_url: width: 150 }}" alt="{{ product.title | escape }}" loading="lazy">
+            </button>
+          {% endfor %}
+        {% endif %}
+      </div>
+
     </div><!-- /.pd-gallery -->
 
     <!-- RIGHT: info -->
@@ -157,9 +155,9 @@
       <div class="pd-qty-row">
         <div class="pd-option-label" style="margin-bottom:0;">Quantity</div>
         <div class="pd-qty">
-          <button class="pd-qty__btn" id="pdQtyMinus">−</button>
+          <button type="button" class="pd-qty__btn" id="pdQtyMinus">−</button>
           <span class="pd-qty__val" id="pdQtyVal">1</span>
-          <button class="pd-qty__btn" id="pdQtyPlus">+</button>
+          <button type="button" class="pd-qty__btn" id="pdQtyPlus">+</button>
         </div>
       </div>
 
@@ -222,6 +220,127 @@
     </div>
   {% endif %}
 
+  <!-- ===== REVIEWS SECTION ===== -->
+  <div class="pd-reviews-section">
+    <div class="pd-reviews-header">
+      <div>
+        <h2 class="pd-section-title">Customer Reviews</h2>
+        <div class="pd-title-bar"></div>
+      </div>
+      <button class="pd-write-review-btn" id="pdWriteReviewBtn">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Write a Review
+      </button>
+    </div>
+
+    <!-- Rating summary -->
+    <div class="pd-rating-summary">
+      <div class="pd-rating-summary__score">
+        <div class="pd-rating-summary__num">4.9</div>
+        <div class="pd-rating-summary__stars">
+          {% for i in (1..5) %}
+            <svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" width="20" height="20"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          {% endfor %}
+        </div>
+        <div class="pd-rating-summary__count">Based on 100+ reviews</div>
+      </div>
+      <div class="pd-rating-bars">
+        <div class="pd-rating-bar-row"><span>5 ★</span><div class="pd-rating-bar"><div class="pd-rating-bar__fill" style="width:82%"></div></div><span>82%</span></div>
+        <div class="pd-rating-bar-row"><span>4 ★</span><div class="pd-rating-bar"><div class="pd-rating-bar__fill" style="width:12%"></div></div><span>12%</span></div>
+        <div class="pd-rating-bar-row"><span>3 ★</span><div class="pd-rating-bar"><div class="pd-rating-bar__fill" style="width:4%"></div></div><span>4%</span></div>
+        <div class="pd-rating-bar-row"><span>2 ★</span><div class="pd-rating-bar"><div class="pd-rating-bar__fill" style="width:1%"></div></div><span>1%</span></div>
+        <div class="pd-rating-bar-row"><span>1 ★</span><div class="pd-rating-bar"><div class="pd-rating-bar__fill" style="width:1%"></div></div><span>1%</span></div>
+      </div>
+    </div>
+
+    <!-- Write a Review Form -->
+    <div class="pd-review-form-wrap" id="pdReviewFormWrap" style="display:none;">
+      <div class="pd-review-form">
+        <h3 style="font-weight:800;color:var(--color-dark-green);margin-bottom:1.25rem;font-size:1.1rem;">Write a Review</h3>
+        <div class="pd-review-star-select" id="pdStarSelect">
+          <span style="font-size:0.85rem;font-weight:600;color:#374151;margin-right:0.5rem;">Your Rating:</span>
+          {% for i in (1..5) %}
+            <button type="button" class="pd-star-btn" data-val="{{ i }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5" width="28" height="28"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            </button>
+          {% endfor %}
+        </div>
+        <input type="text" class="pd-review-input" placeholder="Your name" id="pdReviewName" autocomplete="name">
+        <textarea class="pd-review-input pd-review-textarea" placeholder="Share your experience with this product..." id="pdReviewText" rows="4"></textarea>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <button type="button" class="pd-btn pd-btn--solid" style="flex:1;min-width:140px;" onclick="submitReview()">Submit Review</button>
+          <button type="button" class="pd-btn pd-btn--outline" style="flex:1;min-width:120px;" onclick="document.getElementById('pdReviewFormWrap').style.display='none'">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Static reviews list -->
+    <div class="pd-reviews-list" id="pdReviewsList">
+
+      <div class="pd-review-card">
+        <div class="pd-review-card__header">
+          <div class="pd-review-card__avatar">P</div>
+          <div>
+            <div class="pd-review-card__name">Priya Sharma</div>
+            <div class="pd-review-card__location">Hyderabad • Verified Purchase</div>
+          </div>
+          <div class="pd-review-card__stars">
+            {% for i in (1..5) %}<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" width="14" height="14"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>{% endfor %}
+          </div>
+        </div>
+        <p class="pd-review-card__text">The best ghee I've ever tasted! The aroma is divine and you can tell it's made the traditional way. My whole family loves it. Will definitely order again!</p>
+        <div class="pd-review-card__date">2 weeks ago</div>
+      </div>
+
+      <div class="pd-review-card">
+        <div class="pd-review-card__header">
+          <div class="pd-review-card__avatar" style="background:#2563eb;">R</div>
+          <div>
+            <div class="pd-review-card__name">Rahul Gupta</div>
+            <div class="pd-review-card__location">Mumbai • Verified Purchase</div>
+          </div>
+          <div class="pd-review-card__stars">
+            {% for i in (1..5) %}<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" width="14" height="14"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>{% endfor %}
+          </div>
+        </div>
+        <p class="pd-review-card__text">Ordered 500ml and it arrived within 3 days, perfectly packaged. The taste is exactly like what my grandmother used to make. Pure and authentic!</p>
+        <div class="pd-review-card__date">1 month ago</div>
+      </div>
+
+      <div class="pd-review-card">
+        <div class="pd-review-card__header">
+          <div class="pd-review-card__avatar" style="background:#7c3aed;">A</div>
+          <div>
+            <div class="pd-review-card__name">Anjali Reddy</div>
+            <div class="pd-review-card__location">Bangalore • Verified Purchase</div>
+          </div>
+          <div class="pd-review-card__stars">
+            {% for i in (1..5) %}<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" width="14" height="14"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>{% endfor %}
+          </div>
+        </div>
+        <p class="pd-review-card__text">I've been using Milk Crop ghee for 6 months now. The quality is consistent every time. You can really feel the difference from store-bought brands. Highly recommend!</p>
+        <div class="pd-review-card__date">1 month ago</div>
+      </div>
+
+      <div class="pd-review-card">
+        <div class="pd-review-card__header">
+          <div class="pd-review-card__avatar" style="background:#b45309;">V</div>
+          <div>
+            <div class="pd-review-card__name">Vikram Singh</div>
+            <div class="pd-review-card__location">Delhi • Verified Purchase</div>
+          </div>
+          <div class="pd-review-card__stars">
+            {% for i in (1..5) %}<svg viewBox="0 0 24 24" fill="#facc15" stroke="#facc15" stroke-width="1" width="14" height="14"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>{% endfor %}
+          </div>
+        </div>
+        <p class="pd-review-card__text">The bilona method ghee has a completely different taste compared to store-bought. Worth every rupee! The packaging is excellent and the product is fresh.</p>
+        <div class="pd-review-card__date">2 months ago</div>
+      </div>
+
+    </div>
+
+  </div><!-- /.pd-reviews-section -->
+
   {% if recommendations.performed and recommendations.products_count > 0 %}
     <div style="margin-top:4rem;">
       <h2 class="section-title" style="text-align:center;margin-bottom:2rem;">You May Also Like</h2>
@@ -243,12 +362,12 @@
   var dots = document.querySelectorAll('.pd-dot');
   var current = 0;
   var total = slides.length;
+  var autoSlideInterval = null;
 
   function goTo(index) {
     if(total <= 1) return;
     index = (index + total) % total;
 
-    // Pause any playing video on current slide
     var oldVideo = slides[current].querySelector('video');
     if(oldVideo) { oldVideo.pause(); }
 
@@ -262,53 +381,76 @@
     if(thumbs[current]) thumbs[current].classList.add('active');
     if(dots[current]) dots[current].classList.add('active');
 
-    // Scroll active thumb into view
-    if(thumbs[current]) thumbs[current].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if(thumbs[current]) thumbs[current].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
 
-    // Play video if new slide has one
     var newVideo = slides[current].querySelector('video');
     if(newVideo) { newVideo.currentTime = 0; newVideo.play(); }
   }
 
-  // Prev / Next
+  function startAutoSlide() {
+    if(total <= 1) return;
+    stopAutoSlide();
+    autoSlideInterval = setInterval(function(){ goTo(current + 1); }, 4000);
+  }
+
+  function stopAutoSlide() {
+    if(autoSlideInterval) { clearInterval(autoSlideInterval); autoSlideInterval = null; }
+  }
+
   var prevBtn = document.getElementById('pdPrev');
   var nextBtn = document.getElementById('pdNext');
-  if(prevBtn) prevBtn.addEventListener('click', function(){ goTo(current - 1); });
-  if(nextBtn) nextBtn.addEventListener('click', function(){ goTo(current + 1); });
+  if(prevBtn) prevBtn.addEventListener('click', function(){ stopAutoSlide(); goTo(current - 1); startAutoSlide(); });
+  if(nextBtn) nextBtn.addEventListener('click', function(){ stopAutoSlide(); goTo(current + 1); startAutoSlide(); });
 
-  // Thumbnails
   thumbs.forEach(function(thumb, i){
-    thumb.addEventListener('click', function(){ goTo(i); });
+    thumb.addEventListener('click', function(){ stopAutoSlide(); goTo(i); startAutoSlide(); });
   });
 
-  // Dot indicators
   dots.forEach(function(dot, i){
-    dot.addEventListener('click', function(){ goTo(i); });
+    dot.addEventListener('click', function(){ stopAutoSlide(); goTo(i); startAutoSlide(); });
   });
 
-  // Swipe support
   var startX = 0;
   var sliderWrap = document.querySelector('.pd-slider-wrap');
   if(sliderWrap) {
-    sliderWrap.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, { passive: true });
+    sliderWrap.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; stopAutoSlide(); }, { passive: true });
     sliderWrap.addEventListener('touchend', function(e){
       var diff = startX - e.changedTouches[0].clientX;
       if(Math.abs(diff) > 40) { goTo(diff > 0 ? current + 1 : current - 1); }
+      startAutoSlide();
     }, { passive: true });
   }
 
-  // Quantity
+  if(total <= 1) {
+    if(prevBtn) prevBtn.style.display = 'none';
+    if(nextBtn) nextBtn.style.display = 'none';
+    var dotsWrap = document.getElementById('pdDots');
+    if(dotsWrap) dotsWrap.style.display = 'none';
+    var thumbsWrap = document.getElementById('pdThumbs');
+    if(thumbsWrap && thumbsWrap.children.length <= 1) thumbsWrap.style.display = 'none';
+  } else {
+    startAutoSlide();
+  }
+
+  /* ---- Quantity ---- */
   var qty = 1;
   var qtyVal = document.getElementById('pdQtyVal');
   var qtyInput = document.getElementById('PdQtyInput');
+
+  function updateQty(val) {
+    qty = val;
+    if(qtyVal) qtyVal.textContent = qty;
+    if(qtyInput) qtyInput.value = qty;
+  }
+
   document.getElementById('pdQtyMinus')?.addEventListener('click', function(){
-    if(qty > 1){ qty--; qtyVal.textContent = qty; if(qtyInput) qtyInput.value = qty; }
+    if(qty > 1) updateQty(qty - 1);
   });
   document.getElementById('pdQtyPlus')?.addEventListener('click', function(){
-    qty++; qtyVal.textContent = qty; if(qtyInput) qtyInput.value = qty;
+    updateQty(qty + 1);
   });
 
-  // Variant selector
+  /* ---- Variant selector ---- */
   document.querySelectorAll('.pd-variant-card').forEach(function(btn){
     btn.addEventListener('click', function(){
       var opt = this.dataset.option;
@@ -317,14 +459,76 @@
     });
   });
 
-  // Hide prev/next if only 1 slide
-  if(total <= 1) {
-    if(prevBtn) prevBtn.style.display = 'none';
-    if(nextBtn) nextBtn.style.display = 'none';
-    var dotsWrap = document.getElementById('pdDots');
-    if(dotsWrap) dotsWrap.style.display = 'none';
+  /* ---- Write Review toggle ---- */
+  var writeBtn = document.getElementById('pdWriteReviewBtn');
+  var formWrap = document.getElementById('pdReviewFormWrap');
+  if(writeBtn && formWrap) {
+    writeBtn.addEventListener('click', function(){
+      formWrap.style.display = formWrap.style.display === 'none' ? 'block' : 'none';
+      if(formWrap.style.display === 'block') { formWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
+  }
+
+  /* ---- Star rating select ---- */
+  var selectedRating = 0;
+  document.querySelectorAll('.pd-star-btn').forEach(function(btn) {
+    btn.addEventListener('mouseover', function() {
+      var val = parseInt(this.dataset.val);
+      highlightStars(val);
+    });
+    btn.addEventListener('mouseout', function() {
+      highlightStars(selectedRating);
+    });
+    btn.addEventListener('click', function() {
+      selectedRating = parseInt(this.dataset.val);
+      highlightStars(selectedRating);
+    });
+  });
+
+  function highlightStars(val) {
+    document.querySelectorAll('.pd-star-btn').forEach(function(b, i) {
+      var svg = b.querySelector('svg');
+      if(i < val) {
+        svg.setAttribute('fill', '#facc15');
+        svg.setAttribute('stroke', '#facc15');
+      } else {
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', '#d1d5db');
+      }
+    });
   }
 })();
+
+function submitReview() {
+  var name = document.getElementById('pdReviewName').value.trim();
+  var text = document.getElementById('pdReviewText').value.trim();
+  var stars = document.querySelectorAll('.pd-star-btn svg[fill="#facc15"]').length;
+
+  if(!name || !text || stars === 0) {
+    alert('Please fill in your name, rating, and review before submitting.');
+    return;
+  }
+
+  var initials = name.charAt(0).toUpperCase();
+  var colors = ['#1a4a30','#2563eb','#7c3aed','#b45309','#dc2626','#0891b2'];
+  var color = colors[Math.floor(Math.random() * colors.length)];
+
+  var starHtml = '';
+  for(var i=0; i<5; i++) {
+    starHtml += '<svg viewBox="0 0 24 24" fill="'+(i<stars?'#facc15':'#e5e7eb')+'" stroke="'+(i<stars?'#facc15':'#e5e7eb')+'" stroke-width="1" width="14" height="14"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>';
+  }
+
+  var card = document.createElement('div');
+  card.className = 'pd-review-card pd-review-card--new';
+  card.innerHTML = '<div class="pd-review-card__header"><div class="pd-review-card__avatar" style="background:'+color+'">'+initials+'</div><div><div class="pd-review-card__name">'+name+'</div><div class="pd-review-card__location">Verified Purchase</div></div><div class="pd-review-card__stars">'+starHtml+'</div></div><p class="pd-review-card__text">'+text+'</p><div class="pd-review-card__date">Just now</div>';
+
+  var list = document.getElementById('pdReviewsList');
+  list.insertBefore(card, list.firstChild);
+
+  document.getElementById('pdReviewFormWrap').style.display = 'none';
+  document.getElementById('pdReviewName').value = '';
+  document.getElementById('pdReviewText').value = '';
+}
 </script>
 
 {% schema %}

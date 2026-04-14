@@ -58,14 +58,6 @@
       "block_order": ["slide-1", "slide-2", "slide-3"]
     },
     "featured-categories": { "type": "featured-categories" },
-    "featured-products": {
-      "type": "featured-products",
-      "settings": {
-        "title": "Our Best Sellers",
-        "subtitle": "Loved by thousands of families across India. Pure, authentic, and delivered fresh to your doorstep.",
-        "products_limit": 4
-      }
-    },
     "why-milkcrop": {
       "type": "why-milkcrop",
       "blocks": {
@@ -112,5 +104,5 @@
     "faq": { "type": "faq" },
     "final-cta": { "type": "final-cta" }
   },
-  "order": ["hero-slideshow", "featured-categories", "featured-products", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "shipping-info", "faq", "final-cta"]
+  "order": ["hero-slideshow", "featured-categories", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "shipping-info", "faq", "final-cta"]
 }

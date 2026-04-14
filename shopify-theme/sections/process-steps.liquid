@@ -11,7 +11,7 @@
 
       <div class="bilona-card" data-step="1">
         <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Fresh A2 Milk" class="bilona-card__img" style="object-position:17% 36%;">
+          <img src="{{ 'bilona-step1-milking.png' | asset_url }}" alt="Fresh A2 Milk" class="bilona-card__img" style="object-fit:cover;object-position:center;">
           <div class="bilona-card__num">1</div>
         </div>
         <div class="bilona-card__body">
@@ -26,7 +26,7 @@
 
       <div class="bilona-card" data-step="2">
         <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Gentle Heating" class="bilona-card__img" style="object-position:50% 36%;">
+          <img src="{{ 'bilona-step2-heating.png' | asset_url }}" alt="Gentle Heating" class="bilona-card__img" style="object-fit:cover;object-position:center;">
           <div class="bilona-card__num">2</div>
         </div>
         <div class="bilona-card__body">
@@ -41,7 +41,7 @@
 
       <div class="bilona-card" data-step="3">
         <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Curd Formation" class="bilona-card__img" style="object-position:83% 36%;">
+          <img src="{{ 'bilona-step3-curd.png' | asset_url }}" alt="Curd Formation" class="bilona-card__img" style="object-fit:cover;object-position:center;">
           <div class="bilona-card__num">3</div>
         </div>
         <div class="bilona-card__body">
@@ -52,40 +52,22 @@
 
     </div><!-- /.bilona-grid row 1 -->
 
-    <!-- U-TURN CONNECTOR: Right side down → across left → arrow points to step 4 -->
+    <!-- U-TURN CONNECTOR -->
     <div class="bilona-uturn">
       <svg viewBox="0 0 500 64" fill="none" preserveAspectRatio="none">
-        <!-- Vertical down on right, horizontal across, ending on left with down-arrow -->
         <path d="M 492,4 L 492,46 Q 492,58 480,58 L 20,58 Q 8,58 8,46 L 8,62" stroke="#d4a574" stroke-width="2" stroke-dasharray="7 4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Down arrow at left exit pointing to step 4 -->
         <polyline points="1,54 8,64 15,54" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Label -->
         <text x="260" y="50" text-anchor="middle" font-size="11" fill="#a3a3a3" font-family="sans-serif">continues to step 4</text>
       </svg>
     </div>
 
-    <!-- ROW 2: Steps 4 → 5 → 6 (left to right, same direction) -->
+    <!-- ROW 2: Steps 4 → 5 → 6 -->
     <div class="bilona-grid">
 
       <div class="bilona-card" data-step="4">
         <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Butter Heating" class="bilona-card__img" style="object-position:17% 72%;">
+          <img src="{{ 'bilona-step4-churning.png' | asset_url }}" alt="Bilona Churning" class="bilona-card__img" style="object-fit:cover;object-position:center;">
           <div class="bilona-card__num">4</div>
-        </div>
-        <div class="bilona-card__body">
-          <h3 class="bilona-card__title">Butter Heating</h3>
-          <p class="bilona-card__desc">Butter is slow-cooked on low flame to separate the pure ghee</p>
-        </div>
-      </div>
-
-      <div class="bilona-h-arrow">
-        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
-
-      <div class="bilona-card" data-step="5">
-        <div class="bilona-card__img-wrap">
-          <img src="{{ 'bilona-infographic.jpg' | asset_url }}" alt="Bilona Churning" class="bilona-card__img" style="object-position:50% 72%;">
-          <div class="bilona-card__num">5</div>
         </div>
         <div class="bilona-card__body">
           <h3 class="bilona-card__title">Bilona Churning</h3>
@@ -97,7 +79,22 @@
         <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
 
-      <!-- Step 6: Pure Ghee — actual bottle photo + gold glow -->
+      <div class="bilona-card" data-step="5">
+        <div class="bilona-card__img-wrap">
+          <img src="{{ 'bilona-step5-butter.png' | asset_url }}" alt="Butter Heating" class="bilona-card__img" style="object-fit:cover;object-position:center;">
+          <div class="bilona-card__num">5</div>
+        </div>
+        <div class="bilona-card__body">
+          <h3 class="bilona-card__title">Butter Heating</h3>
+          <p class="bilona-card__desc">Butter is slow-cooked on low flame to separate the pure ghee</p>
+        </div>
+      </div>
+
+      <div class="bilona-h-arrow">
+        <svg viewBox="0 0 60 20" fill="none"><line x1="2" y1="10" x2="50" y2="10" stroke="#d4a574" stroke-width="2" stroke-dasharray="5 3"/><polyline points="42,3 52,10 42,17" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- Step 6: Pure Ghee -->
       <div class="bilona-card bilona-card--final" data-step="6">
         <div class="bilona-card__img-wrap bilona-card__img-wrap--final">
           <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="Pure A2 Cow Ghee" class="bilona-card__img bilona-card__img--bottle">
@@ -139,8 +136,6 @@
 
   function animateSequential() {
     if(header) { setTimeout(function(){ header.classList.add('bilona-visible'); }, 0); }
-
-    // Row 1: cards 1,2,3 with arrows
     var row1Cards = [cards[0], cards[1], cards[2]];
     row1Cards.forEach(function(card, i) {
       setTimeout(function() {
@@ -148,11 +143,7 @@
         if(arrows[i]) setTimeout(function(){ arrows[i].classList.add('bilona-visible'); }, 120);
       }, 200 + i * 330);
     });
-
-    // U-turn connector after row 1
     setTimeout(function(){ if(uturn) uturn.classList.add('bilona-visible'); }, 200 + 3*330 + 100);
-
-    // Row 2: cards 4,5,6 with arrows
     var row2Start = 200 + 3*330 + 400;
     var row2Cards = [cards[3], cards[4], cards[5]];
     row2Cards.forEach(function(card, i) {
@@ -161,8 +152,6 @@
         if(arrows[i+3]) setTimeout(function(){ arrows[i+3].classList.add('bilona-visible'); }, 120);
       }, row2Start + i * 330);
     });
-
-    // Result bar
     setTimeout(function(){ if(result) result.classList.add('bilona-visible'); }, row2Start + 3*330 + 150);
   }
 
