@@ -8,8 +8,7 @@
   </nav>
 
   <div class="product-detail">
-    <!-- Gallery -->
-    <div class="product-gallery">
+    <div class="product-gallery" data-product-gallery data-auto-slide="true">
       <div class="product-gallery__main">
         {% if product.featured_image %}
           <img id="MainProductImage" src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" loading="eager">
@@ -20,16 +19,15 @@
       {% if product.images.size > 1 %}
         <div class="product-gallery__thumbs">
           {% for image in product.images %}
-            <div class="product-gallery__thumb{% if forloop.first %} active{% endif %}" data-src="{{ image | image_url: width: 800 }}">
+            <button type="button" class="product-gallery__thumb{% if forloop.first %} active{% endif %}" data-src="{{ image | image_url: width: 900 }}" data-index="{{ forloop.index0 }}" aria-label="View product image {{ forloop.index }}">
               <img src="{{ image | image_url: width: 150 }}" alt="{{ product.title | escape }}" loading="lazy">
-            </div>
+            </button>
           {% endfor %}
         </div>
       {% endif %}
     </div>
 
-    <!-- Product Info -->
-    <div>
+    <div class="product-info-panel">
       {% if product.vendor != blank %}
         <div style="color:var(--color-text-muted);font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">{{ product.vendor }}</div>
       {% endif %}
@@ -45,20 +43,18 @@
         {% endif %}
       </div>
 
-      <!-- Rating -->
-      <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;">
+      <div class="product-rating-row">
         <span style="color:#f59e0b;">★★★★★</span>
         <span style="font-size:0.85rem;color:var(--color-text-muted);">4.9 · 100+ reviews</span>
+        <span class="product-rating-row__verified">✓ Verified</span>
       </div>
 
-      <!-- Trust badges -->
       <div class="trust-bar" style="justify-content:flex-start;">
         <div class="trust-badge"><div class="trust-badge__dot"></div><span class="trust-badge__text">100% Pure</span></div>
         <div class="trust-badge"><div class="trust-badge__dot"></div><span class="trust-badge__text">Farm Direct</span></div>
         <div class="trust-badge"><div class="trust-badge__dot"></div><span class="trust-badge__text">Free Delivery</span></div>
       </div>
 
-      <!-- Variants -->
       {%- for option in product.options_with_values -%}
         <div class="variant-label">{{ option.name }}</div>
         <div class="variant-options">
@@ -67,23 +63,21 @@
             {% if first_variant.option1 == value or first_variant.option2 == value or first_variant.option3 == value %}
               {% assign variant_selected = true %}
             {% endif %}
-            <button class="variant-option{% if variant_selected %} active{% endif %}" data-option-name="{{ option.name }}" data-value="{{ value }}">
+            <button type="button" class="variant-option{% if variant_selected %} active{% endif %}" data-option-index="{{ forloop.parentloop.index0 }}" data-value="{{ value | escape }}">
               {{ value }}
             </button>
           {%- endfor -%}
         </div>
       {%- endfor -%}
 
-      <!-- Quantity -->
       <div class="variant-label">Quantity</div>
       <div class="qty-selector">
-        <button class="qty-btn qty-btn--minus">−</button>
+        <button type="button" class="qty-btn qty-btn--minus">−</button>
         <span class="qty-display">1</span>
-        <button class="qty-btn qty-btn--plus">+</button>
+        <button type="button" class="qty-btn qty-btn--plus">+</button>
       </div>
 
-      <!-- Add to Cart -->
-      <form method="post" action="{{ routes.cart_add_url }}">
+      <form method="post" action="{{ routes.cart_add_url }}" class="product-cart-form">
         <input type="hidden" name="id" value="{{ first_variant.id }}" id="SelectedVariantId">
         <input type="hidden" name="quantity" class="qty-hidden" value="1">
         <button type="submit" class="btn-primary product-add-btn" style="margin-top:1.25rem;width:100%;padding:1rem;font-size:1rem;border-radius:1rem;justify-content:center;">
@@ -99,14 +93,75 @@
         💬 Order via WhatsApp
       </a>
 
-      <!-- Description -->
-      {% if product.description != blank %}
-        <div class="product-desc">{{ product.description }}</div>
-      {% endif %}
+      <div class="product-feature-strip">
+        <div><span>🐄</span><strong>A2 Milk Only</strong></div>
+        <div><span>🪔</span><strong>Bilona Churned</strong></div>
+        <div><span>✅</span><strong>Purity Certified</strong></div>
+        <div><span>🌿</span><strong>No Additives</strong></div>
+      </div>
     </div>
   </div>
 
-  <!-- Related products -->
+  {% if product.description != blank %}
+    <section class="product-content-card">
+      <h2>About this Product</h2>
+      <div class="product-content-card__line"></div>
+      <div class="product-desc">{{ product.description }}</div>
+    </section>
+  {% endif %}
+
+  <section class="product-review-form-card">
+    <h2>Write a Review</h2>
+    <div class="product-content-card__line"></div>
+    {% form 'contact' %}
+      {% if form.posted_successfully? %}
+        <div class="review-success">Thank you. Your review has been submitted and will be checked before publishing.</div>
+      {% else %}
+        <input type="hidden" name="contact[subject]" value="Product review for {{ product.title | escape }}">
+        <div class="review-form-grid">
+          <label>
+            <span>Your Name *</span>
+            <input type="text" name="contact[name]" required placeholder="e.g. Priya S.">
+          </label>
+          <label>
+            <span>City</span>
+            <input type="text" name="contact[city]" placeholder="e.g. Mumbai">
+          </label>
+        </div>
+        <label class="review-rating-field">
+          <span>Your Rating *</span>
+          <select name="contact[rating]" required>
+            <option value="5">★★★★★ Excellent</option>
+            <option value="4">★★★★ Great</option>
+            <option value="3">★★★ Good</option>
+            <option value="2">★★ Fair</option>
+            <option value="1">★ Poor</option>
+          </select>
+        </label>
+        <label>
+          <span>Your Review *</span>
+          <textarea name="contact[body]" rows="4" required placeholder="Share your experience with this product..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary review-submit-btn">Submit Review</button>
+        <p class="review-note">Reviews are moderated and may appear after approval.</p>
+      {% endif %}
+    {% endform %}
+  </section>
+
+  <section class="product-reviews-list">
+    <div class="product-reviews-list__head">
+      <div>
+        <h2>What People Are Saying</h2>
+        <div class="product-content-card__line"></div>
+      </div>
+      <div class="product-reviews-score"><span>★★★★★</span><strong>4.9</strong><em>/ 5</em></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-card__quote">"</div><div class="review-card__stars">★★★★★</div><p class="review-card__text">The aroma and taste are just like homemade ghee. My family loved the freshness.</p><div class="review-card__footer"><div class="review-card__avatar" style="background:#1a5c38;">P</div><div><div class="review-card__name">Priya Sharma</div><div class="review-card__city">Hyderabad</div></div><div class="review-card__verified">✓ Verified</div></div></div>
+      <div class="review-card"><div class="review-card__quote">"</div><div class="review-card__stars">★★★★★</div><p class="review-card__text">Perfectly packed and very rich. You can feel the traditional bilona quality.</p><div class="review-card__footer"><div class="review-card__avatar" style="background:#2a6b45;">R</div><div><div class="review-card__name">Rahul Gupta</div><div class="review-card__city">Mumbai</div></div><div class="review-card__verified">✓ Verified</div></div></div>
+    </div>
+  </section>
+
   {% if recommendations.performed and recommendations.products_count > 0 %}
     <div style="margin-top:4rem;">
       <h2 class="section-title" style="text-align:center;margin-bottom:2rem;">You May Also Like</h2>
@@ -120,32 +175,7 @@
 </div>
 
 <script>
-document.querySelectorAll('.product-gallery__thumb').forEach(thumb => {
-  thumb.addEventListener('click', function() {
-    document.querySelectorAll('.product-gallery__thumb').forEach(t => t.classList.remove('active'));
-    this.classList.add('active');
-    document.getElementById('MainProductImage').src = this.dataset.src;
-  });
-});
-
-document.querySelectorAll('.variant-option').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const group = this.closest('.variant-options');
-    group.querySelectorAll('.variant-option').forEach(b => b.classList.remove('active'));
-    this.classList.add('active');
-  });
-});
-
-document.querySelector('.qty-btn--minus')?.addEventListener('click', () => {
-  const d = document.querySelector('.qty-display');
-  if (parseInt(d.textContent) > 1) d.textContent = parseInt(d.textContent) - 1;
-  document.querySelector('.qty-hidden').value = d.textContent;
-});
-document.querySelector('.qty-btn--plus')?.addEventListener('click', () => {
-  const d = document.querySelector('.qty-display');
-  d.textContent = parseInt(d.textContent) + 1;
-  document.querySelector('.qty-hidden').value = d.textContent;
-});
+window.MC_PRODUCT_VARIANTS = {{ product.variants | json }};
 </script>
 
 {% schema %}

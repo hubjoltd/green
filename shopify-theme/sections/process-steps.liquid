@@ -7,15 +7,24 @@
     </div>
 
     <div class="bilona-process-board fade-in">
-      <div class="bilona-process-path" aria-hidden="true">
-        <span></span>
-      </div>
-
       <div class="bilona-process-grid">
         {% if section.blocks.size > 0 %}
           {% for block in section.blocks %}
             {% assign label = block.settings.label | default: 'Fresh Farm Milk' %}
             {% assign desc = block.settings.description | default: '' %}
+            {% assign process_image = '' %}
+            {% case forloop.index %}
+              {% when 1 %}
+                {% assign process_image = 'bilona-milking.png' %}
+              {% when 2 %}
+                {% assign process_image = 'bilona-heating.png' %}
+              {% when 3 %}
+                {% assign process_image = 'bilona-curd.png' %}
+              {% when 4 %}
+                {% assign process_image = 'bilona-churning.png' %}
+              {% else %}
+                {% assign process_image = 'bilona-ghee.png' %}
+            {% endcase %}
             {% if desc == blank %}
               {% case label %}
                 {% when 'Fresh A2 Cow & Buffalo Milk' %}
@@ -36,8 +45,8 @@
             {% endif %}
             <article class="bilona-step-card fade-in" style="--step-delay:{{ forloop.index0 | times: 0.12 }}s;" {{ block.shopify_attributes }}>
               <div class="bilona-step-card__number">{{ forloop.index }}</div>
-              <div class="bilona-step-card__icon" data-step="{{ forloop.index }}">
-                <span>{{ block.settings.emoji | default: '🐄' }}</span>
+              <div class="bilona-step-card__image">
+                <img src="{{ process_image | asset_url }}" alt="{{ label | escape }}" loading="lazy">
               </div>
               <div class="bilona-step-card__content">
                 <h3>{{ label }}</h3>
@@ -46,13 +55,13 @@
             </article>
           {% endfor %}
         {% else %}
-          {% assign process_steps = "🐄|Fresh A2 Cow & Buffalo Milk|Fresh milk comes from our own farm-raised cows and buffaloes.,🔥|Gentle Heating of Milk|Milk is slowly warmed to prepare it for natural fermentation.,🫙|Natural Curd Formation|The milk is set into curd naturally and gives ghee its depth and aroma.,🪢|Bilona Method Churning|Curd is hand-churned to separate rich butter in the traditional way.,🪔|Butter Heating|Butter is gently heated until it transforms into golden aromatic ghee.,🍯|Packed Fresh for You|The finished ghee is filtered and packed fresh for your home." | split: "," %}
+          {% assign process_steps = "bilona-milking.png|Fresh A2 Cow & Buffalo Milk|Fresh milk comes from our own farm-raised cows and buffaloes.,bilona-heating.png|Gentle Heating of Milk|Milk is slowly warmed over fire to prepare it for natural fermentation.,bilona-curd.png|Natural Curd Formation|The milk is set into curd naturally and gives ghee its depth and aroma.,bilona-churning.png|Bilona Method Churning|Curd is hand-churned in a wooden bilona to separate rich butter.,bilona-ghee.png|Butter Heating|Butter is gently heated until it transforms into golden aromatic ghee." | split: "," %}
           {% for step in process_steps %}
             {% assign parts = step | split: "|" %}
             <article class="bilona-step-card fade-in" style="--step-delay:{{ forloop.index0 | times: 0.12 }}s;">
               <div class="bilona-step-card__number">{{ forloop.index }}</div>
-              <div class="bilona-step-card__icon" data-step="{{ forloop.index }}">
-                <span>{{ parts[0] }}</span>
+              <div class="bilona-step-card__image">
+                <img src="{{ parts[0] | asset_url }}" alt="{{ parts[1] | escape }}" loading="lazy">
               </div>
               <div class="bilona-step-card__content">
                 <h3>{{ parts[1] }}</h3>
@@ -84,19 +93,17 @@
       "type": "step",
       "name": "Step",
       "settings": [
-        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🐄" },
         { "type": "text", "id": "label", "label": "Step Label", "default": "Fresh A2 Cow & Buffalo Milk" },
         { "type": "textarea", "id": "description", "label": "Step Description", "default": "Fresh milk comes from our own farm-raised cows and buffaloes." }
       ]
     }
   ],
   "presets": [{ "name": "Bilona Process", "blocks": [
-    { "type": "step", "settings": { "emoji": "🐄", "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
-    { "type": "step", "settings": { "emoji": "🔥", "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed to prepare it for natural fermentation." } },
-    { "type": "step", "settings": { "emoji": "🫙", "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
-    { "type": "step", "settings": { "emoji": "🪢", "label": "Bilona Method Churning", "description": "Curd is hand-churned to separate rich butter in the traditional way." } },
-    { "type": "step", "settings": { "emoji": "🪔", "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } },
-    { "type": "step", "settings": { "emoji": "🍯", "label": "Packed Fresh for You", "description": "The finished ghee is filtered, packed, and sent fresh to your home." } }
+    { "type": "step", "settings": { "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
+    { "type": "step", "settings": { "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed over fire to prepare it for natural fermentation." } },
+    { "type": "step", "settings": { "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
+    { "type": "step", "settings": { "label": "Bilona Method Churning", "description": "Curd is hand-churned in a wooden bilona to separate rich butter." } },
+    { "type": "step", "settings": { "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } }
   ]}]
 }
 {% endschema %}

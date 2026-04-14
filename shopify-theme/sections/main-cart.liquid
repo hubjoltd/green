@@ -7,9 +7,12 @@
 
   {% if cart.item_count > 0 %}
     <form action="{{ routes.cart_url }}" method="post">
+      <div class="cart-shipping-banner">
+        <div><span>🚚</span><strong>FREE SHIPPING ON PREPAID ORDERS</strong><small>Pay online via UPI / Card / NetBanking — No delivery charges!</small></div>
+        <b>COD: ₹99 shipping</b>
+      </div>
       <div class="cart-layout">
-        <!-- Cart Items -->
-        <div>
+        <div class="cart-items-list">
           {% for item in cart.items %}
             <div class="cart-item">
               <div class="cart-item__img">
@@ -21,26 +24,30 @@
                   {% endif %}
                 </a>
               </div>
-              <div style="flex:1;min-width:0;">
+              <div class="cart-item__body">
                 <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title }}</a>
                 {% unless item.product.has_only_default_variant %}
                   <div class="cart-item__variant">{{ item.variant.title }}</div>
                 {% endunless %}
-                <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;">
-                  <div class="qty-selector" style="transform:scale(0.9);transform-origin:left;">
+                <div class="cart-item__meta">
+                  <span>{{ item.final_price | money }}</span>
+                  <span>× {{ item.quantity }}</span>
+                  <strong>{{ item.final_line_price | money }}</strong>
+                </div>
+                <div class="cart-item__actions">
+                  <div class="qty-selector cart-qty-selector">
                     <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ item.quantity | minus: 1 }}" class="qty-btn" style="text-decoration:none;line-height:1;display:flex;align-items:center;justify-content:center;">−</a>
                     <span class="qty-display">{{ item.quantity }}</span>
                     <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ item.quantity | plus: 1 }}" class="qty-btn" style="text-decoration:none;line-height:1;display:flex;align-items:center;justify-content:center;">+</a>
                   </div>
                   <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+                  <a class="cart-item__remove" href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0">Remove</a>
                 </div>
-                <a class="cart-item__remove" href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0">Remove</a>
               </div>
             </div>
           {% endfor %}
         </div>
 
-        <!-- Summary -->
         <div class="cart-summary">
           <h3 style="font-weight:800;color:var(--color-dark-green);margin-bottom:1.25rem;font-size:1.1rem;">Order Summary</h3>
 

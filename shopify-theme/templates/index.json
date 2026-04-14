@@ -58,14 +58,6 @@
       "block_order": ["slide-1", "slide-2", "slide-3"]
     },
     "featured-categories": { "type": "featured-categories" },
-    "featured-products": {
-      "type": "featured-products",
-      "settings": {
-        "title": "Our Best Sellers",
-        "subtitle": "Loved by thousands of families across India. Pure, authentic, and delivered fresh to your doorstep.",
-        "products_limit": 4
-      }
-    },
     "customer-photos": { "type": "customer-photos" },
     "why-milkcrop": {
       "type": "why-milkcrop",
@@ -80,14 +72,13 @@
     "process-steps": {
       "type": "process-steps",
       "blocks": {
-        "s1": { "type": "step", "settings": { "emoji": "🐄", "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
-        "s2": { "type": "step", "settings": { "emoji": "🔥", "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed to prepare it for natural fermentation." } },
-        "s3": { "type": "step", "settings": { "emoji": "🫙", "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
-        "s4": { "type": "step", "settings": { "emoji": "🪢", "label": "Bilona Method Churning", "description": "Curd is hand-churned to separate rich butter in the traditional way." } },
-        "s5": { "type": "step", "settings": { "emoji": "🪔", "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } },
-        "s6": { "type": "step", "settings": { "emoji": "🍯", "label": "Packed Fresh for You", "description": "The finished ghee is filtered, packed, and sent fresh to your home." } }
+        "s1": { "type": "step", "settings": { "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
+        "s2": { "type": "step", "settings": { "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed over fire to prepare it for natural fermentation." } },
+        "s3": { "type": "step", "settings": { "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
+        "s4": { "type": "step", "settings": { "label": "Bilona Method Churning", "description": "Curd is hand-churned in a wooden bilona to separate rich butter." } },
+        "s5": { "type": "step", "settings": { "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } }
       },
-      "block_order": ["s1", "s2", "s3", "s4", "s5", "s6"]
+      "block_order": ["s1", "s2", "s3", "s4", "s5"]
     },
     "health-benefits": { "type": "health-benefits" },
     "testimonials": {
@@ -115,5 +106,5 @@
     "faq": { "type": "faq" },
     "final-cta": { "type": "final-cta" }
   },
-  "order": ["hero-slideshow", "featured-categories", "featured-products", "customer-photos", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "instagram-feed", "shipping-info", "faq", "final-cta"]
+  "order": ["hero-slideshow", "featured-categories", "customer-photos", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "instagram-feed", "shipping-info", "faq", "final-cta"]
 }

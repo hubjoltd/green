@@ -48,3 +48,4 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - Product source is configurable in Shopify theme settings: `Shopify Admin products` shows products created in Shopify; `Milk Crop admin/API products` shows products from the React admin/API.
 - OTP calls normalize API URLs whether the setting is entered as the app domain or `/api` URL.
 - Shopify homepage process section now uses an animated Traditional Bilona Method flow with six stages, a dotted journey path, floating icons, steam/churn motion, and a final ghee jar result card.
+- Shopify theme updates: homepage "Our Best Sellers" section was removed, "Shop by Category" was renamed to "Best Sellers", the bilona process now uses five bundled process images, product gallery thumbnails sit below the main image with auto-slide, product pages include review display/add-review form, and cart/product quantity responsiveness was improved.

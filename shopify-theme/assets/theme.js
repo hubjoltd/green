@@ -159,32 +159,67 @@ function initGallery() {
   const gallery = document.querySelector('.product-gallery');
   if (!gallery) return;
   const main = gallery.querySelector('.product-gallery__main img');
-  gallery.querySelectorAll('.product-gallery__thumb').forEach(thumb => {
+  const thumbs = Array.from(gallery.querySelectorAll('.product-gallery__thumb'));
+  if (!main || thumbs.length === 0) return;
+  let current = Math.max(0, thumbs.findIndex(t => t.classList.contains('active')));
+  let timer = null;
+  const setImage = (idx) => {
+    current = ((idx % thumbs.length) + thumbs.length) % thumbs.length;
+    thumbs.forEach(t => t.classList.remove('active'));
+    const thumb = thumbs[current];
+    thumb.classList.add('active');
+    main.src = thumb.dataset.src || thumb.querySelector('img')?.src || main.src;
+  };
+  const start = () => {
+    if (thumbs.length < 2) return;
+    clearInterval(timer);
+    timer = setInterval(() => setImage(current + 1), 4500);
+  };
+  thumbs.forEach((thumb, idx) => {
     thumb.addEventListener('click', () => {
-      gallery.querySelectorAll('.product-gallery__thumb').forEach(t => t.classList.remove('active'));
-      thumb.classList.add('active');
-      if (main) main.src = thumb.querySelector('img').src;
+      setImage(idx);
+      start();
     });
   });
+  gallery.addEventListener('mouseenter', () => clearInterval(timer));
+  gallery.addEventListener('mouseleave', start);
+  start();
 }
 
 // ===== VARIANT SELECTOR =====
 function initVariants() {
+  const variants = window.MC_PRODUCT_VARIANTS || [];
+  const selected = [];
+  const money = (cents) => {
+    if (window.Shopify?.formatMoney) return window.Shopify.formatMoney(cents, window.theme?.moneyFormat || '{{amount_with_currency}}');
+    return `₹${(Number(cents || 0) / 100).toLocaleString('en-IN')}`;
+  };
+  const updateVariant = () => {
+    if (!variants.length) return;
+    const variant = variants.find(v => {
+      return selected.every((value, index) => !value || v[`option${index + 1}`] === value);
+    });
+    if (!variant) return;
+    const idInput = document.getElementById('SelectedVariantId');
+    if (idInput) idInput.value = variant.id;
+    const priceEl = document.querySelector('.product-info__price');
+    if (priceEl) priceEl.textContent = money(variant.price);
+    const compareEl = document.querySelector('.product-info__compare');
+    if (compareEl && variant.compare_at_price) compareEl.textContent = money(variant.compare_at_price);
+    const addBtn = document.querySelector('.product-add-btn');
+    if (addBtn) {
+      addBtn.disabled = !variant.available;
+      addBtn.textContent = variant.available ? `🛒 Add to Cart — ${money(variant.price)}` : 'Sold Out';
+    }
+  };
   document.querySelectorAll('.variant-options').forEach(group => {
     group.querySelectorAll('.variant-option').forEach(btn => {
+      if (btn.classList.contains('active')) selected[Number(btn.dataset.optionIndex || 0)] = btn.dataset.value;
       btn.addEventListener('click', () => {
         group.querySelectorAll('.variant-option').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const price = btn.dataset.price;
-        const compare = btn.dataset.compare;
-        if (price) {
-          const el = document.querySelector('.product-info__price');
-          if (el) el.textContent = price;
-        }
-        if (compare) {
-          const el = document.querySelector('.product-info__compare');
-          if (el) el.textContent = compare;
-        }
+        selected[Number(btn.dataset.optionIndex || 0)] = btn.dataset.value;
+        updateVariant();
       });
     });
   });
@@ -194,13 +229,17 @@ function initVariants() {
 function initQty() {
   document.querySelectorAll('.qty-selector').forEach(sel => {
     const display = sel.querySelector('.qty-display');
+    const hidden = document.querySelector('.qty-hidden');
+    const sync = () => { if (hidden && display) hidden.value = display.textContent; };
     sel.querySelector('.qty-btn--minus')?.addEventListener('click', () => {
       let v = parseInt(display.textContent);
       if (v > 1) display.textContent = v - 1;
+      sync();
     });
     sel.querySelector('.qty-btn--plus')?.addEventListener('click', () => {
       let v = parseInt(display.textContent);
       display.textContent = v + 1;
+      sync();
     });
   });
 }
