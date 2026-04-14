@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120" role="img" aria-labelledby="title desc">
+  <title id="title">FSSAI Logo</title>
+  <desc id="desc">FSSAI food safety logo mark</desc>
+  <rect width="240" height="120" rx="20" fill="#ffffff"/>
+  <path d="M33 79c22-31 49-45 81-42 30 3 55 18 78 45-29-18-58-25-88-21-25 3-49 9-71 18Z" fill="#70a83b"/>
+  <path d="M46 63c20-18 42-26 66-24 19 2 38 10 57 25-39-14-80-15-123-1Z" fill="#f58220"/>
+  <text x="120" y="55" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="2" fill="#253b7f">FSSAI</text>
+  <text x="120" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2" fill="#253b7f">FOOD SAFETY</text>
+</svg>

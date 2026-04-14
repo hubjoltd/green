@@ -58,7 +58,6 @@
       "block_order": ["slide-1", "slide-2", "slide-3"]
     },
     "featured-categories": { "type": "featured-categories" },
-    "customer-photos": { "type": "customer-photos" },
     "why-milkcrop": {
       "type": "why-milkcrop",
       "blocks": {
@@ -101,10 +100,9 @@
         "founder_title": "Founder, Milk Crop • Mothiganapur, India"
       }
     },
-    "instagram-feed": { "type": "instagram-feed" },
     "shipping-info": { "type": "shipping-info" },
     "faq": { "type": "faq" },
     "final-cta": { "type": "final-cta" }
   },
-  "order": ["hero-slideshow", "featured-categories", "customer-photos", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "instagram-feed", "shipping-info", "faq", "final-cta"]
+  "order": ["hero-slideshow", "featured-categories", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "shipping-info", "faq", "final-cta"]
 }

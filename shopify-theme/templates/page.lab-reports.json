@@ -1,6 +1,30 @@
 {
   "sections": {
-    "main": { "type": "page-lab-reports", "settings": {} }
+    "main": {
+      "type": "page-lab-reports",
+      "settings": {},
+      "blocks": {
+        "cow-report": {
+          "type": "report",
+          "settings": {
+            "title": "A2 Gir Cow Ghee - FSSAI Lab Test",
+            "description": "Purity and quality test report for Milk Crop A2 Gir Cow Ghee.",
+            "issued_by": "FSSAI Certified Lab",
+            "test_date": "April 2026"
+          }
+        },
+        "buffalo-report": {
+          "type": "report",
+          "settings": {
+            "title": "A2 Buffalo Ghee - FSSAI Lab Test",
+            "description": "Purity and quality test report for Milk Crop A2 Buffalo Ghee.",
+            "issued_by": "FSSAI Certified Lab",
+            "test_date": "April 2026"
+          }
+        }
+      },
+      "block_order": ["cow-report", "buffalo-report"]
+    }
   },
   "order": ["main"]
 }

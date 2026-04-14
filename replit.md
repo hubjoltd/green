@@ -49,3 +49,4 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - OTP calls normalize API URLs whether the setting is entered as the app domain or `/api` URL.
 - Shopify homepage process section now uses an animated Traditional Bilona Method flow with six stages, a dotted journey path, floating icons, steam/churn motion, and a final ghee jar result card.
 - Shopify theme updates: homepage "Our Best Sellers" section was removed, "Shop by Category" was renamed to "Best Sellers", the bilona process now uses five bundled process images, product gallery thumbnails sit below the main image with auto-slide, product pages include review display/add-review form, and cart/product quantity responsiveness was improved.
+- Shopify homepage no longer includes the customer/Instagram family photo sections; the Shopify lab reports page renders two FSSAI-branded report cards from editable section blocks.
