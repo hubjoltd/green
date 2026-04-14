@@ -18,7 +18,13 @@
         <p class="bilona-step__desc">Sourced daily from our own farm-raised A2 cows & buffaloes</p>
       </div>
 
-      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">
+        <svg class="bilona-arrow-svg" viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+          <line class="arrow-track" x1="2" y1="12" x2="38" y2="12"/>
+          <line class="arrow-flow" x1="2" y1="12" x2="38" y2="12"/>
+          <polyline class="arrow-head" points="30,5 44,12 30,19"/>
+        </svg>
+      </div>
 
       <div class="bilona-step bilona-step--anim" data-step="2">
         <div class="bilona-step__img-wrap">
@@ -29,7 +35,13 @@
         <p class="bilona-step__desc">Milk slowly warmed over a wood fire to retain nutrients</p>
       </div>
 
-      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">
+        <svg class="bilona-arrow-svg" viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+          <line class="arrow-track" x1="2" y1="12" x2="38" y2="12"/>
+          <line class="arrow-flow" x1="2" y1="12" x2="38" y2="12"/>
+          <polyline class="arrow-head" points="30,5 44,12 30,19"/>
+        </svg>
+      </div>
 
       <div class="bilona-step bilona-step--anim" data-step="3">
         <div class="bilona-step__img-wrap">
@@ -52,7 +64,13 @@
         <p class="bilona-step__desc">Curd hand-churned bi-directionally with a wooden churner</p>
       </div>
 
-      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">
+        <svg class="bilona-arrow-svg" viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+          <line class="arrow-track" x1="2" y1="12" x2="38" y2="12"/>
+          <line class="arrow-flow" x1="2" y1="12" x2="38" y2="12"/>
+          <polyline class="arrow-head" points="30,5 44,12 30,19"/>
+        </svg>
+      </div>
 
       <div class="bilona-step bilona-step--anim" data-step="5">
         <div class="bilona-step__img-wrap">
@@ -63,7 +81,13 @@
         <p class="bilona-step__desc">Butter slow-cooked on low flame to separate pure ghee</p>
       </div>
 
-      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">→</div>
+      <div class="bilona-step__arrow bilona-step--anim" aria-hidden="true">
+        <svg class="bilona-arrow-svg" viewBox="0 0 48 24" xmlns="http://www.w3.org/2000/svg">
+          <line class="arrow-track" x1="2" y1="12" x2="38" y2="12"/>
+          <line class="arrow-flow" x1="2" y1="12" x2="38" y2="12"/>
+          <polyline class="arrow-head" points="30,5 44,12 30,19"/>
+        </svg>
+      </div>
 
       <div class="bilona-step bilona-step--anim bilona-step--final" data-step="6">
         <div class="bilona-step__img-wrap bilona-step__img-wrap--final">
@@ -209,19 +233,58 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  color: #d1d5db;
-  margin: 0 -4px;
+  margin: 0 2px;
   margin-top: -60px;
-  padding: 0 2px;
   flex-shrink: 0;
-  font-weight: 300;
-  letter-spacing: -2px;
   height: 120px;
+  width: 48px;
 }
 
 @media (max-width: 640px) {
-  .bilona-step__arrow { font-size: 1.1rem; margin: 0 -6px; margin-top: -50px; height: 100px; }
+  .bilona-step__arrow { margin: 0 0px; margin-top: -50px; height: 100px; width: 40px; }
+}
+
+.bilona-arrow-svg {
+  width: 48px;
+  height: 24px;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .bilona-arrow-svg { width: 40px; height: 20px; }
+}
+
+/* Static track */
+.bilona-arrow-svg .arrow-track {
+  stroke: #d1d5db;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* Arrowhead */
+.bilona-arrow-svg .arrow-head {
+  stroke: #16a34a;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Flowing green dash that runs left → right */
+.bilona-arrow-svg .arrow-flow {
+  stroke: #16a34a;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 10 26;
+  stroke-dashoffset: 36;
+  animation: bilona-arrow-run 1s linear infinite;
+}
+
+@keyframes bilona-arrow-run {
+  0%   { stroke-dashoffset: 36; }
+  100% { stroke-dashoffset: 0; }
 }
 
 /* Hide arrows when they wrap to 2nd row on mobile */
