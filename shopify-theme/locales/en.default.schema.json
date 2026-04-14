@@ -1,0 +1,110 @@
+{
+  "name": "English",
+
+  "settings": {
+    "sections": {
+      "header": {
+        "name": "Header"
+      },
+      "footer": {
+        "name": "Footer"
+      },
+      "hero-slideshow": {
+        "name": "Hero Slideshow"
+      },
+      "featured-categories": {
+        "name": "Featured Categories"
+      },
+      "featured-products": {
+        "name": "Featured Products"
+      },
+      "why-milkcrop": {
+        "name": "Why Milk Crop"
+      },
+      "process-steps": {
+        "name": "Process Steps"
+      },
+      "health-benefits": {
+        "name": "Health Benefits"
+      },
+      "testimonials": {
+        "name": "Testimonials"
+      },
+      "certifications": {
+        "name": "Certifications"
+      },
+      "founder-story": {
+        "name": "Founder Story"
+      },
+      "instagram-feed": {
+        "name": "Instagram Feed"
+      },
+      "customer-photos": {
+        "name": "Customer Photos"
+      },
+      "shipping-info": {
+        "name": "Shipping Info"
+      },
+      "faq": {
+        "name": "FAQ"
+      },
+      "main-product": {
+        "name": "Product"
+      },
+      "main-collection": {
+        "name": "Collection"
+      },
+      "main-cart": {
+        "name": "Cart"
+      },
+      "main-search": {
+        "name": "Search Results"
+      },
+      "main-page": {
+        "name": "Page"
+      },
+      "page-lab-reports": {
+        "name": "Lab Reports"
+      },
+      "page-track-order": {
+        "name": "Track Order"
+      }
+    },
+    "settings": {
+      "logo": {
+        "label": "Store Logo",
+        "info": "Upload your Milk Crop logo. Recommended: 200x200px, circular."
+      },
+      "founder_image": {
+        "label": "Founder Image",
+        "info": "Photo for the Founder Story section."
+      },
+      "favicon": {
+        "label": "Favicon",
+        "info": "32x32px PNG recommended."
+      },
+      "whatsapp_number": {
+        "label": "WhatsApp Number",
+        "info": "Enter without + sign, e.g. 918096669552"
+      },
+      "whatsapp_message": {
+        "label": "WhatsApp Default Message"
+      },
+      "contact_email": {
+        "label": "Contact Email"
+      },
+      "store_address": {
+        "label": "Store Address"
+      },
+      "instagram_url": {
+        "label": "Instagram URL"
+      },
+      "facebook_url": {
+        "label": "Facebook URL"
+      },
+      "footer_about": {
+        "label": "Footer About Text"
+      }
+    }
+  }
+}

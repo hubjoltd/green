@@ -1,0 +1,89 @@
+<div>
+  <!-- Hero Banner -->
+  <div class="products-header">
+    <div class="container">
+      <span class="badge-yellow">Search Results</span>
+      <h1 class="section-title" style="color:#fff;margin-top:0.75rem;">
+        {% if search.performed %}
+          Results for "{{ search.terms | escape }}"
+        {% else %}
+          Search Our Products
+        {% endif %}
+      </h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:0.75rem;">
+        {% if search.performed %}
+          {{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %} found
+        {% else %}
+          Find your perfect A2 ghee
+        {% endif %}
+      </p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem;">
+
+    <!-- Search Form -->
+    <form action="{{ routes.search_url }}" method="get" style="margin-bottom:2.5rem;">
+      <div style="display:flex;gap:0.75rem;max-width:36rem;margin:0 auto;">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="Search for ghee, products…"
+          style="flex:1;padding:0.875rem 1.25rem;border:2px solid var(--color-border);border-radius:9999px;font-family:var(--font-primary);font-size:1rem;outline:none;"
+          autofocus
+        >
+        <input type="hidden" name="type" value="product">
+        <button type="submit" class="btn-gold" style="padding:0.875rem 1.5rem;border-radius:9999px;white-space:nowrap;">
+          🔍 Search
+        </button>
+      </div>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count > 0 %}
+        <div class="products-grid">
+          {% for item in search.results %}
+            {% if item.object_type == 'product' %}
+              {% render 'product-card', product: item, index: forloop.index0 %}
+            {% elsif item.object_type == 'page' %}
+              <div class="product-card-wrap fade-in">
+                <a href="{{ item.url }}" class="product-card" style="display:flex;flex-direction:column;padding:1.5rem;">
+                  <div style="font-size:2rem;margin-bottom:0.75rem;">📄</div>
+                  <div class="product-card__title">{{ item.title }}</div>
+                  <p style="font-size:0.8rem;color:var(--color-text-muted);margin-top:0.5rem;">{{ item.content | strip_html | truncate: 120 }}</p>
+                </a>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div style="text-align:center;padding:5rem 1rem;">
+          <div style="font-size:5rem;margin-bottom:1rem;">🔍</div>
+          <h2 style="font-weight:700;color:var(--color-dark-green);margin-bottom:0.5rem;">No results found</h2>
+          <p style="color:var(--color-text-muted);margin-bottom:2rem;">
+            We couldn't find anything for "{{ search.terms | escape }}". Try a different search or browse our products.
+          </p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn-primary">Browse All Products →</a>
+        </div>
+      {% endif %}
+    {% else %}
+      <!-- Default state: show all products -->
+      <h2 style="font-weight:700;color:var(--color-dark-green);margin-bottom:1.5rem;text-align:center;">Popular Products</h2>
+      <div class="products-grid">
+        {% for product in collections.all.products limit: 8 %}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": [],
+  "presets": [{ "name": "Search Results" }]
+}
+{% endschema %}

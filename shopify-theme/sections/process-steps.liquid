@@ -1,0 +1,102 @@
+<section class="section-padding bilona-process-section">
+  <div class="container">
+    <div class="text-center fade-in section-heading">
+      <span class="badge-green">Our Process</span>
+      <h2 class="section-title bilona-process-title">Traditional Bilona Method</h2>
+      <p class="section-sub">The ancient way to pure, nutrient-rich ghee — slow, careful, and made in small batches from fresh farm milk.</p>
+    </div>
+
+    <div class="bilona-process-board fade-in">
+      <div class="bilona-process-path" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <div class="bilona-process-grid">
+        {% if section.blocks.size > 0 %}
+          {% for block in section.blocks %}
+            {% assign label = block.settings.label | default: 'Fresh Farm Milk' %}
+            {% assign desc = block.settings.description | default: '' %}
+            {% if desc == blank %}
+              {% case label %}
+                {% when 'Fresh A2 Cow & Buffalo Milk' %}
+                  {% assign desc = 'Fresh milk comes from our own farm-raised cows and buffaloes.' %}
+                {% when 'Gentle Heating of Milk' %}
+                  {% assign desc = 'Milk is slowly warmed to prepare it for natural fermentation.' %}
+                {% when 'Natural Curd Formation' %}
+                  {% assign desc = 'The milk is set into curd naturally, giving ghee its depth and aroma.' %}
+                {% when 'Bilona Method Churning' %}
+                  {% assign desc = 'Curd is hand-churned to separate rich butter in the traditional way.' %}
+                {% when 'Butter Heating' %}
+                  {% assign desc = 'Butter is gently heated until it transforms into golden aromatic ghee.' %}
+                {% when 'Packed Fresh for You' %}
+                  {% assign desc = 'The finished ghee is filtered, packed, and sent fresh to your home.' %}
+                {% else %}
+                  {% assign desc = 'Every step is handled slowly and carefully for purity and taste.' %}
+              {% endcase %}
+            {% endif %}
+            <article class="bilona-step-card fade-in" style="--step-delay:{{ forloop.index0 | times: 0.12 }}s;" {{ block.shopify_attributes }}>
+              <div class="bilona-step-card__number">{{ forloop.index }}</div>
+              <div class="bilona-step-card__icon" data-step="{{ forloop.index }}">
+                <span>{{ block.settings.emoji | default: '🐄' }}</span>
+              </div>
+              <div class="bilona-step-card__content">
+                <h3>{{ label }}</h3>
+                <p>{{ desc }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        {% else %}
+          {% assign process_steps = "🐄|Fresh A2 Cow & Buffalo Milk|Fresh milk comes from our own farm-raised cows and buffaloes.,🔥|Gentle Heating of Milk|Milk is slowly warmed to prepare it for natural fermentation.,🫙|Natural Curd Formation|The milk is set into curd naturally and gives ghee its depth and aroma.,🪢|Bilona Method Churning|Curd is hand-churned to separate rich butter in the traditional way.,🪔|Butter Heating|Butter is gently heated until it transforms into golden aromatic ghee.,🍯|Packed Fresh for You|The finished ghee is filtered and packed fresh for your home." | split: "," %}
+          {% for step in process_steps %}
+            {% assign parts = step | split: "|" %}
+            <article class="bilona-step-card fade-in" style="--step-delay:{{ forloop.index0 | times: 0.12 }}s;">
+              <div class="bilona-step-card__number">{{ forloop.index }}</div>
+              <div class="bilona-step-card__icon" data-step="{{ forloop.index }}">
+                <span>{{ parts[0] }}</span>
+              </div>
+              <div class="bilona-step-card__content">
+                <h3>{{ parts[1] }}</h3>
+                <p>{{ parts[2] }}</p>
+              </div>
+            </article>
+          {% endfor %}
+        {% endif %}
+      </div>
+
+      <div class="bilona-process-result">
+        <div class="bilona-process-result__label">Aromatic, nutrient-rich, and easy to digest</div>
+        <div class="bilona-process-jar">
+          <span class="bilona-process-jar__lid"></span>
+          <span class="bilona-process-jar__body"></span>
+          <span class="bilona-process-jar__shine"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bilona Process",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Emoji", "default": "🐄" },
+        { "type": "text", "id": "label", "label": "Step Label", "default": "Fresh A2 Cow & Buffalo Milk" },
+        { "type": "textarea", "id": "description", "label": "Step Description", "default": "Fresh milk comes from our own farm-raised cows and buffaloes." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Bilona Process", "blocks": [
+    { "type": "step", "settings": { "emoji": "🐄", "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
+    { "type": "step", "settings": { "emoji": "🔥", "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed to prepare it for natural fermentation." } },
+    { "type": "step", "settings": { "emoji": "🫙", "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
+    { "type": "step", "settings": { "emoji": "🪢", "label": "Bilona Method Churning", "description": "Curd is hand-churned to separate rich butter in the traditional way." } },
+    { "type": "step", "settings": { "emoji": "🪔", "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } },
+    { "type": "step", "settings": { "emoji": "🍯", "label": "Packed Fresh for You", "description": "The finished ghee is filtered, packed, and sent fresh to your home." } }
+  ]}]
+}
+{% endschema %}

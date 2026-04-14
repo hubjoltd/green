@@ -1,0 +1,166 @@
+<section class="section-padding best-sellers-section">
+  <div class="container">
+    <div class="text-center fade-in section-heading">
+      <span class="badge-yellow">Customer Favourites</span>
+      <h2 class="section-title" style="margin-top:0.75rem;">{{ section.settings.title | default: 'Our Best Sellers' }}</h2>
+      <p class="section-sub">{{ section.settings.subtitle | default: 'Loved by thousands of families across India. Pure, authentic, and delivered fresh to your doorstep.' }}</p>
+    </div>
+
+    {% assign products_limit = section.settings.products_limit | default: 4 %}
+    {% assign selected_collection = collections[section.settings.collection] %}
+    {% assign products_to_show = nil %}
+
+    <div
+      class="products-grid mc-backend-products"
+      data-mc-backend-products
+      data-featured="true"
+      data-limit="{{ products_limit }}"
+      style="display:none;"
+    ></div>
+
+    <div class="mc-backend-products-loading" data-mc-backend-loading style="display:none;text-align:center;padding:2rem;color:var(--color-text-muted);">
+      Loading products from admin panel...
+    </div>
+
+    <div data-mc-products-fallback>
+    {% if selected_collection and selected_collection.products_count > 0 %}
+      {% assign products_to_show = selected_collection.products %}
+    {% elsif collections.all.products_count > 0 %}
+      {% assign products_to_show = collections.all.products %}
+    {% endif %}
+
+    {% if products_to_show %}
+      <div class="products-grid">
+        {% for product in products_to_show limit: products_limit %}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <!-- Static fallback product cards — shown until real Shopify products are added -->
+      <div class="products-grid">
+
+        <!-- A2 Cow Ghee - 500ml -->
+        <div class="product-card-wrap" data-category="ghee">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;">
+            <div class="product-card__image">
+              <img src="{{ 'a2-cow-ghee-1.webp' | asset_url }}" alt="A2 Cow Ghee 500ml" loading="lazy">
+              <span class="product-card__badge product-card__badge--off">37% OFF</span>
+              <span class="product-card__badge" style="top:2.25rem;background:#1a4a30;">BESTSELLER</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__title">A2 Cow Ghee</div>
+              <div class="product-card__subtitle">Milk Crop Farm • Bilona Method</div>
+              <div class="product-card__price-row">
+                <span class="product-card__price">₹1,750</span>
+                <span class="product-card__price-compare">₹2,799</span>
+              </div>
+              <div class="product-card__rating">
+                <span class="product-card__stars">★★★★★</span>
+                <span>4.9 (500+ reviews)</span>
+              </div>
+              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- A2 Cow Ghee - 1000ml -->
+        <div class="product-card-wrap" data-category="ghee">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;animation-delay:0.08s;">
+            <div class="product-card__image">
+              <img src="{{ 'a2-cow-ghee-2.jpg' | asset_url }}" alt="A2 Cow Ghee 1000ml" loading="lazy">
+              <span class="product-card__badge product-card__badge--off">32% OFF</span>
+              <span class="product-card__badge" style="top:2.25rem;background:#1a4a30;">BESTSELLER</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__title">A2 Cow Ghee — Family Pack</div>
+              <div class="product-card__subtitle">Milk Crop Farm • 1000ml</div>
+              <div class="product-card__price-row">
+                <span class="product-card__price">₹3,500</span>
+                <span class="product-card__price-compare">₹5,100</span>
+              </div>
+              <div class="product-card__rating">
+                <span class="product-card__stars">★★★★★</span>
+                <span>4.9 (300+ reviews)</span>
+              </div>
+              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- A2 Buffalo Ghee - 500ml -->
+        <div class="product-card-wrap" data-category="ghee">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;animation-delay:0.16s;">
+            <div class="product-card__image">
+              <img src="{{ 'a2-buffalo-ghee-product.jpg' | asset_url }}" alt="A2 Buffalo Ghee 500ml" loading="lazy">
+              <span class="product-card__badge product-card__badge--off">18% OFF</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__title">A2 Buffalo Ghee</div>
+              <div class="product-card__subtitle">Milk Crop Farm • Rich & Dense</div>
+              <div class="product-card__price-row">
+                <span class="product-card__price">₹1,499</span>
+                <span class="product-card__price-compare">₹1,849</span>
+              </div>
+              <div class="product-card__rating">
+                <span class="product-card__stars">★★★★★</span>
+                <span>4.8 (200+ reviews)</span>
+              </div>
+              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+            </div>
+          </a>
+        </div>
+
+        <!-- A2 Cow Ghee - 250ml Starter -->
+        <div class="product-card-wrap" data-category="ghee">
+          <a href="{{ routes.all_products_collection_url }}" class="product-card fade-in" style="display:flex;flex-direction:column;animation-delay:0.24s;">
+            <div class="product-card__image">
+              <img src="{{ 'a2-cow-ghee-3.jpg' | asset_url }}" alt="A2 Cow Ghee 250ml" loading="lazy">
+              <span class="product-card__badge product-card__badge--off">32% OFF</span>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__title">A2 Cow Ghee — Starter</div>
+              <div class="product-card__subtitle">Milk Crop Farm • 250ml</div>
+              <div class="product-card__price-row">
+                <span class="product-card__price">₹875</span>
+                <span class="product-card__price-compare">₹1,299</span>
+              </div>
+              <div class="product-card__rating">
+                <span class="product-card__stars">★★★★★</span>
+                <span>4.9 (400+ reviews)</span>
+              </div>
+              <a href="{{ routes.all_products_collection_url }}" class="product-card__btn" style="display:block;text-align:center;text-decoration:none;line-height:normal;padding:0.65rem;">View Product</a>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    {% endif %}
+    </div>
+
+    <div class="text-center" style="margin-top:2.5rem;">
+      <a href="{{ routes.all_products_collection_url }}" class="btn-primary">View All Products</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Section Title", "default": "Our Best Sellers" },
+    { "type": "text", "id": "subtitle", "label": "Section Subtitle", "default": "Loved by thousands of families across India. Pure, authentic, and delivered fresh to your doorstep." },
+    { "type": "collection", "id": "collection", "label": "Product Collection", "info": "Select a collection to display. Leave blank to show all products." },
+    { "type": "range", "id": "products_limit", "min": 2, "max": 8, "step": 1, "label": "Number of Products to Show", "default": 4 }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products",
+      "settings": {
+        "title": "Our Best Sellers",
+        "subtitle": "Loved by thousands of families across India. Pure, authentic, and delivered fresh to your doorstep.",
+        "products_limit": 4
+      }
+    }
+  ]
+}
+{% endschema %}

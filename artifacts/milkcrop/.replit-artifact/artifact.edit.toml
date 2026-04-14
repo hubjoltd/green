@@ -1,0 +1,10 @@
+[artifact]
+version = 1
+kind = "web"
+title = "MilkCrop"
+
+[services.web]
+path = "/"
+command = "pnpm --filter @workspace/milkcrop run dev"
+build_command = "pnpm --filter @workspace/milkcrop run build"
+serve = "static"

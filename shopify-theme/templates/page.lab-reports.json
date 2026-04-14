@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "main": { "type": "page-lab-reports", "settings": {} }
+  },
+  "order": ["main"]
+}

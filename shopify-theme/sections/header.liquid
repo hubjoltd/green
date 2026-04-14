@@ -1,0 +1,94 @@
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-inner">
+
+      <!-- Logo -->
+      <a href="{{ routes.root_url }}" class="header-logo" aria-label="{{ shop.name }} Home">
+        {% if settings.logo %}
+          <img class="header-logo__img" src="{{ settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" loading="lazy">
+        {% else %}
+          <img class="header-logo__img" src="{{ 'milkcrop-logo.jpg' | asset_url }}" alt="{{ shop.name }}" loading="lazy">
+        {% endif %}
+        <div>
+          <span class="header-logo__name">Milk Crop</span>
+          <span class="header-logo__sub">FARM</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="header-nav" aria-label="Main navigation">
+        {% if section.settings.main_menu != blank and linklists[section.settings.main_menu].links.size > 0 %}
+          {% for link in linklists[section.settings.main_menu].links %}
+            <a href="{{ link.url }}"{% if link.active %} class="active"{% endif %}>{{ link.title }}</a>
+          {% endfor %}
+        {% else %}
+          <a href="{{ routes.root_url }}">Home</a>
+          <a href="{{ routes.all_products_collection_url }}">Shop</a>
+          <a href="{{ routes.root_url }}#why-milkcrop">Our Story</a>
+          <a href="{{ pages['lab-reports'].url | default: '/pages/lab-reports' }}">Lab Reports</a>
+          <a href="{{ pages['track-order'].url | default: '/pages/track-order' }}">Track Order</a>
+          <a href="{{ routes.root_url }}#faq">FAQ</a>
+        {% endif %}
+      </nav>
+
+      <!-- Actions -->
+      <div class="header-actions">
+        <a href="{{ routes.account_url }}" class="header-icon-btn" title="My Account" aria-label="Account">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </a>
+        <a href="{{ routes.cart_url }}" class="header-icon-btn" title="Cart" aria-label="Cart" style="position:relative;">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+          </svg>
+          {%- if cart.item_count > 0 -%}
+            <span class="header-cart-count" aria-label="{{ cart.item_count }} items in cart">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+        <a href="{{ routes.all_products_collection_url }}" class="btn-gold header-shop-btn" aria-label="Shop now">Shop Now</a>
+        <button class="header-menu-btn" aria-label="Open menu" aria-expanded="false" id="mobile-menu-toggle">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    {% if section.settings.main_menu != blank and linklists[section.settings.main_menu].links.size > 0 %}
+      {% for link in linklists[section.settings.main_menu].links %}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    {% else %}
+      <a href="{{ routes.root_url }}">Home</a>
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <a href="{{ routes.root_url }}#why-milkcrop">Our Story</a>
+      <a href="{{ pages['lab-reports'].url | default: '/pages/lab-reports' }}">Lab Reports</a>
+      <a href="{{ pages['track-order'].url | default: '/pages/track-order' }}">Track Order</a>
+      <a href="{{ routes.root_url }}#faq">FAQ</a>
+    {% endif %}
+    <a href="{{ routes.account_url }}" class="mobile-nav__account" id="mc-mobile-account-link">
+      <span id="mc-mobile-account-text">Login / My Account</span>
+      <span id="mc-mobile-account-badge" style="display:none;" class="mobile-nav__verified-badge">Verified ✓</span>
+    </a>
+    <a href="{{ routes.all_products_collection_url }}" class="mobile-nav__shop-btn">Shop Now</a>
+  </nav>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Navigation Menu",
+      "default": "main-menu",
+      "info": "Set up your navigation in Online Store > Navigation. Create a menu named 'main-menu' with links to Home, Shop, Lab Reports, Track Order, and FAQ."
+    }
+  ]
+}
+{% endschema %}

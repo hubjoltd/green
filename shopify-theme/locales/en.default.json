@@ -1,0 +1,26 @@
+{
+  "general": {
+    "title": "Milk Crop — Premium A2 Ghee"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "empty": "Your cart is empty",
+      "checkout": "Proceed to Checkout",
+      "subtotal": "Subtotal",
+      "total": "Total"
+    }
+  },
+  "collections": {
+    "sorting": {
+      "title": "Sort by"
+    }
+  }
+}

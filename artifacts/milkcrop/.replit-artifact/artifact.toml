@@ -1,0 +1,26 @@
+kind = "web"
+previewPath = "/"
+title = "Milk Crop - Premium Ghee"
+version = "1.0.0"
+id = "artifacts/milkcrop"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 3000
+
+[services.development]
+run = "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/milkcrop run dev"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/milkcrop", "run", "build"]
+run = "PORT=3000 BASE_PATH=/ pnpm --filter @workspace/milkcrop run serve"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

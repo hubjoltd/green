@@ -1,0 +1,91 @@
+<div class="container" style="padding-top:7rem;padding-bottom:4rem;">
+  <h1 class="section-title" style="margin-bottom:2rem;">Your Cart
+    {% if cart.item_count > 0 %}
+      <span style="font-size:1rem;font-weight:500;color:var(--color-text-muted);">({{ cart.item_count }} item{{ cart.item_count | pluralize: '', 's' }})</span>
+    {% endif %}
+  </h1>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div>
+          {% for item in cart.items %}
+            <div class="cart-item">
+              <div class="cart-item__img">
+                <a href="{{ item.url }}">
+                  {% if item.image %}
+                    <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title | escape }}" loading="lazy">
+                  {% else %}
+                    <div style="width:100%;height:100%;background:linear-gradient(135deg,#fef9c3,#fde68a);display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🫙</div>
+                  {% endif %}
+                </a>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <a class="cart-item__title" href="{{ item.url }}">{{ item.product.title }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <div class="cart-item__variant">{{ item.variant.title }}</div>
+                {% endunless %}
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-top:0.5rem;">
+                  <div class="qty-selector" style="transform:scale(0.9);transform-origin:left;">
+                    <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ item.quantity | minus: 1 }}" class="qty-btn" style="text-decoration:none;line-height:1;display:flex;align-items:center;justify-content:center;">−</a>
+                    <span class="qty-display">{{ item.quantity }}</span>
+                    <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ item.quantity | plus: 1 }}" class="qty-btn" style="text-decoration:none;line-height:1;display:flex;align-items:center;justify-content:center;">+</a>
+                  </div>
+                  <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+                </div>
+                <a class="cart-item__remove" href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0">Remove</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Summary -->
+        <div class="cart-summary">
+          <h3 style="font-weight:800;color:var(--color-dark-green);margin-bottom:1.25rem;font-size:1.1rem;">Order Summary</h3>
+
+          <!-- Discount Code -->
+          <div class="coupon-input" id="discountForm">
+            <input type="text" id="discountCodeInput" placeholder="Discount code" autocomplete="off">
+            <button type="button" onclick="applyDiscount()">Apply</button>
+          </div>
+          <div id="discountMsg" style="font-size:0.78rem;margin-bottom:0.75rem;display:none;"></div>
+
+          <div class="cart-summary__row">
+            <span style="color:var(--color-text-muted);">Subtotal</span>
+            <span style="font-weight:600;">{{ cart.items_subtotal_price | money }}</span>
+          </div>
+          <div class="cart-summary__row">
+            <span style="color:var(--color-text-muted);">Shipping</span>
+            <span style="color:#16a34a;font-weight:600;">Calculated at checkout</span>
+          </div>
+          <div class="cart-summary__total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          <button type="submit" name="checkout" class="btn-gold" style="width:100%;justify-content:center;margin-top:1.25rem;padding:1rem;font-size:1rem;border-radius:1rem;cursor:pointer;">
+            Proceed to Checkout →
+          </button>
+          {%- assign cart_total_str = cart.total_price | money -%}
+          {%- assign wa_cart_msg = 'Hi, I want to place an order worth ' | append: cart_total_str -%}
+          <a href="https://wa.me/{{ settings.whatsapp_number }}?text={{ wa_cart_msg | url_encode }}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;margin-top:0.75rem;padding:0.875rem;border-radius:1rem;border:2px solid #25d366;color:#16a34a;font-weight:700;font-size:0.875rem;">
+            💬 Order via WhatsApp
+          </a>
+          <p style="text-align:center;font-size:0.75rem;color:var(--color-text-muted);margin-top:1rem;">🔒 Secure checkout · Free delivery on all orders</p>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <div style="text-align:center;padding:5rem 1rem;">
+      <div style="font-size:5rem;margin-bottom:1rem;">🛒</div>
+      <h2 style="font-weight:700;color:var(--color-dark-green);margin-bottom:0.75rem;">Your cart is empty</h2>
+      <p style="color:var(--color-text-muted);margin-bottom:2rem;">Looks like you haven't added any products yet.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn-primary">Shop Now →</a>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [], "presets": [{ "name": "Cart" }] }
+{% endschema %}

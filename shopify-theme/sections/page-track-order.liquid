@@ -1,0 +1,42 @@
+<div>
+  <div class="track-hero">
+    <div class="container">
+      <h1 class="section-title" style="color:#fff;">Track Your Order</h1>
+      <p style="color:rgba(255,255,255,0.65);margin-top:0.75rem;max-width:30rem;margin-left:auto;margin-right:auto;">Enter your order details below and we'll help you track your delivery.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:3rem;padding-bottom:4rem;">
+    <div class="track-form">
+      <h2 style="font-weight:800;color:var(--color-dark-green);margin-bottom:1.5rem;">Enter Order Details</h2>
+      <form id="track-order-form">
+        <div class="form-field">
+          <label class="form-label">Order ID</label>
+          <input class="form-input" type="text" name="order_id" placeholder="e.g. MC-2024-001" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" name="phone" placeholder="Your registered phone number" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:0.875rem;">
+          📦 Track via WhatsApp
+        </button>
+      </form>
+      <div style="margin-top:1.5rem;padding:1rem;background:var(--color-cream);border-radius:0.75rem;border:1px solid var(--color-border);">
+        <p style="font-size:0.8rem;color:var(--color-text-muted);margin-bottom:0.5rem;font-weight:600;">💡 Quick Track:</p>
+        <p style="font-size:0.8rem;color:var(--color-text-muted);">You can also track your order by messaging us on WhatsApp with your Order ID.</p>
+        <a href="https://wa.me/{{ settings.whatsapp_number }}?text={{ 'Hi, I want to track my order' | url_encode }}" target="_blank" class="btn-primary" style="margin-top:0.75rem;font-size:0.8rem;padding:0.5rem 1rem;">
+          💬 WhatsApp Us
+        </a>
+      </div>
+    </div>
+
+    {% if page.content != blank %}
+      <div style="max-width:40rem;margin:2rem auto 0;">{{ page.content }}</div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Track Order", "settings": [], "presets": [{ "name": "Track Order" }] }
+{% endschema %}

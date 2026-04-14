@@ -1,0 +1,79 @@
+<div>
+  <!-- Hero banner -->
+  <div class="products-header">
+    <div class="container">
+      <span class="badge-yellow">Pure Farm Products</span>
+      <h1 class="section-title" style="color:#fff;margin-top:0.75rem;">{{ collection.title | default: 'Our Products' }}</h1>
+      <p style="color:rgba(255,255,255,0.7);margin-top:0.75rem;max-width:36rem;margin-left:auto;margin-right:auto;">{{ collection.description | default: 'Every product is made with care, tested for purity, and delivered fresh. No shortcuts, no compromises.' }}</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem;">
+    <!-- Filters -->
+    <div class="products-filters">
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        {% for type in collection.all_types %}
+          {% if type != blank %}
+            <button class="filter-btn" data-filter="{{ type | handleize }}">{{ type }}</button>
+          {% endif %}
+        {% endfor %}
+        {% if collection.all_types.size == 0 %}
+          <button class="filter-btn" data-filter="ghee">Ghee</button>
+        {% endif %}
+      </div>
+      <div style="position:relative;">
+        <input type="search" placeholder="Search products..." style="padding:0.6rem 1rem 0.6rem 2.5rem;border:2px solid var(--color-border);border-radius:9999px;font-family:var(--font-primary);font-size:0.875rem;outline:none;width:16rem;" oninput="filterBySearch(this.value)">
+        <span style="position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);color:var(--color-text-muted);">🔍</span>
+      </div>
+    </div>
+
+    <p class="products-count" style="color:var(--color-text-muted);font-size:0.875rem;margin-bottom:1.5rem;">
+      Showing {{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}
+    </p>
+
+    <div class="products-grid mc-backend-products" data-mc-backend-products style="display:none;"></div>
+    <div class="mc-backend-products-loading" data-mc-backend-loading style="display:none;text-align:center;padding:2rem;color:var(--color-text-muted);">
+      Loading products from admin panel...
+    </div>
+
+    <div data-mc-products-fallback>
+    <div class="products-grid">
+      {% for product in collection.products %}
+        {% render 'product-card', product: product, index: forloop.index0 %}
+      {% else %}
+        <div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--color-text-muted);">
+          <div style="font-size:3rem;margin-bottom:1rem;">🫙</div>
+          <h2 style="font-weight:700;color:var(--color-dark-green);margin-bottom:0.5rem;">Products Coming Soon</h2>
+          <p>We are adding products to this collection. Check back soon!</p>
+        </div>
+      {% endfor %}
+    </div>
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <div style="display:flex;justify-content:center;gap:0.5rem;margin-top:3rem;">
+        {% if paginate.previous %}
+          <a href="{{ paginate.previous.url }}" class="btn-primary" style="padding:0.5rem 1.25rem;">← Previous</a>
+        {% endif %}
+        {% if paginate.next %}
+          <a href="{{ paginate.next.url }}" class="btn-primary" style="padding:0.5rem 1.25rem;">Next →</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+function filterBySearch(val) {
+  const q = val.toLowerCase();
+  document.querySelectorAll('.product-card-wrap').forEach(card => {
+    const title = card.querySelector('.product-card__title')?.textContent.toLowerCase() || '';
+    card.style.display = title.includes(q) ? '' : 'none';
+  });
+}
+</script>
+
+{% schema %}
+{ "name": "Collection", "settings": [], "presets": [{ "name": "Collection" }] }
+{% endschema %}

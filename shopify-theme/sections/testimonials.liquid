@@ -1,0 +1,62 @@
+<section class="section-padding" style="background:#fdf8f0;">
+  <div class="container">
+    <div class="fade-in" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;margin-bottom:3rem;">
+      <div>
+        <span class="badge-yellow">Real Customer Stories</span>
+        <h2 class="section-title" style="margin-top:0.75rem;">What People Are Saying</h2>
+      </div>
+      <div style="background:var(--color-dark-green);border-radius:1.5rem;padding:1.5rem;text-align:center;min-width:10rem;box-shadow:0 12px 32px rgba(26,74,48,0.3);">
+        <div style="font-size:3rem;font-weight:900;color:var(--color-gold);line-height:1;margin-bottom:0.25rem;">4.9</div>
+        <div style="color:#f59e0b;margin-bottom:0.5rem;">★★★★★</div>
+        <div style="color:#a7f3d0;font-size:0.75rem;font-weight:500;">1000+ Reviews</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {% for block in section.blocks %}
+        <div class="review-card fade-in" {{ block.shopify_attributes }}>
+          <div class="review-card__quote">"</div>
+          <div class="review-card__stars">
+            {% assign rating = block.settings.rating | default: 5 %}
+            {% for i in (1..5) %}
+              <span class="review-card__star" {% if i > rating %}style="color:#e5e7eb;"{% endif %}>★</span>
+            {% endfor %}
+          </div>
+          <p class="review-card__text">{{ block.settings.text | default: 'Amazing quality ghee!' }}</p>
+          <div class="review-card__footer">
+            <div class="review-card__avatar" style="background:hsl({{ block.settings.name | size | times: 63 | plus: 120 | modulo: 360 }},50%,38%);">{{ block.settings.name | default: 'C' | slice: 0, 1 | upcase }}</div>
+            <div>
+              <div class="review-card__name">{{ block.settings.name | default: 'Customer' }}</div>
+              {% if block.settings.city != blank %}<div class="review-card__city">{{ block.settings.city }}</div>{% endif %}
+            </div>
+            <div class="review-card__verified">✓ Verified</div>
+          </div>
+        </div>
+      {% else %}
+        <div class="review-card"><div class="review-card__quote">"</div><div class="review-card__stars">★★★★★</div><p class="review-card__text">The best ghee I've ever tasted! The aroma is divine, and you can tell it's made the traditional way. My whole family loves it.</p><div class="review-card__footer"><div class="review-card__avatar" style="background:#1a5c38;">P</div><div><div class="review-card__name">Priya Sharma</div><div class="review-card__city">Hyderabad</div></div><div class="review-card__verified">✓ Verified</div></div></div>
+        <div class="review-card"><div class="review-card__quote">"</div><div class="review-card__stars">★★★★★</div><p class="review-card__text">Ordered 500ml and it arrived within 3 days, perfectly packaged. The taste is exactly like what my grandmother used to make.</p><div class="review-card__footer"><div class="review-card__avatar" style="background:#2a6b45;">R</div><div><div class="review-card__name">Rahul Gupta</div><div class="review-card__city">Mumbai</div></div><div class="review-card__verified">✓ Verified</div></div></div>
+        <div class="review-card"><div class="review-card__quote">"</div><div class="review-card__stars">★★★★★</div><p class="review-card__text">I've been using Milk Crop ghee for 6 months now. The quality is consistent every time. Highly recommend to everyone!</p><div class="review-card__footer"><div class="review-card__avatar" style="background:#1a4a5c;">A</div><div><div class="review-card__name">Anjali Reddy</div><div class="review-card__city">Bangalore</div></div><div class="review-card__verified">✓ Verified</div></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Customer Name", "default": "Happy Customer" },
+        { "type": "text", "id": "city", "label": "City" },
+        { "type": "textarea", "id": "text", "label": "Review Text" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Rating", "default": 5 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Testimonials" }]
+}
+{% endschema %}

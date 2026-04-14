@@ -1,0 +1,153 @@
+<div class="container" style="padding-top:7rem;padding-bottom:4rem;">
+  <nav style="font-size:0.8rem;color:var(--color-text-muted);margin-bottom:2rem;">
+    <a href="{{ routes.root_url }}" style="color:var(--color-text-muted);">Home</a>
+    <span style="margin:0 0.5rem;">›</span>
+    <a href="{{ product.collections.first.url | default: routes.all_products_collection_url }}" style="color:var(--color-text-muted);">{{ product.collections.first.title | default: 'Products' }}</a>
+    <span style="margin:0 0.5rem;">›</span>
+    <span style="color:var(--color-text);">{{ product.title }}</span>
+  </nav>
+
+  <div class="product-detail">
+    <!-- Gallery -->
+    <div class="product-gallery">
+      <div class="product-gallery__main">
+        {% if product.featured_image %}
+          <img id="MainProductImage" src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" loading="eager">
+        {% else %}
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#fef9c3,#fde68a);display:flex;align-items:center;justify-content:center;font-size:5rem;">🫙</div>
+        {% endif %}
+      </div>
+      {% if product.images.size > 1 %}
+        <div class="product-gallery__thumbs">
+          {% for image in product.images %}
+            <div class="product-gallery__thumb{% if forloop.first %} active{% endif %}" data-src="{{ image | image_url: width: 800 }}">
+              <img src="{{ image | image_url: width: 150 }}" alt="{{ product.title | escape }}" loading="lazy">
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Product Info -->
+    <div>
+      {% if product.vendor != blank %}
+        <div style="color:var(--color-text-muted);font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;">{{ product.vendor }}</div>
+      {% endif %}
+      <h1 class="product-info__title">{{ product.title }}</h1>
+
+      {% assign first_variant = product.selected_or_first_available_variant %}
+      <div class="product-info__price-row">
+        <span class="product-info__price" id="ProductPrice">{{ first_variant.price | money }}</span>
+        {% if first_variant.compare_at_price > first_variant.price %}
+          <span class="product-info__compare" id="ProductCompare">{{ first_variant.compare_at_price | money }}</span>
+          {% assign pct = first_variant.compare_at_price | minus: first_variant.price | times: 100 | divided_by: first_variant.compare_at_price %}
+          <span class="product-info__discount">{{ pct }}% OFF</span>
+        {% endif %}
+      </div>
+
+      <!-- Rating -->
+      <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1.5rem;">
+        <span style="color:#f59e0b;">★★★★★</span>
+        <span style="font-size:0.85rem;color:var(--color-text-muted);">4.9 · 100+ reviews</span>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="trust-bar" style="justify-content:flex-start;">
+        <div class="trust-badge"><div class="trust-badge__dot"></div><span class="trust-badge__text">100% Pure</span></div>
+        <div class="trust-badge"><div class="trust-badge__dot"></div><span class="trust-badge__text">Farm Direct</span></div>
+        <div class="trust-badge"><div class="trust-badge__dot"></div><span class="trust-badge__text">Free Delivery</span></div>
+      </div>
+
+      <!-- Variants -->
+      {%- for option in product.options_with_values -%}
+        <div class="variant-label">{{ option.name }}</div>
+        <div class="variant-options">
+          {%- for value in option.values -%}
+            {% assign variant_selected = false %}
+            {% if first_variant.option1 == value or first_variant.option2 == value or first_variant.option3 == value %}
+              {% assign variant_selected = true %}
+            {% endif %}
+            <button class="variant-option{% if variant_selected %} active{% endif %}" data-option-name="{{ option.name }}" data-value="{{ value }}">
+              {{ value }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+
+      <!-- Quantity -->
+      <div class="variant-label">Quantity</div>
+      <div class="qty-selector">
+        <button class="qty-btn qty-btn--minus">−</button>
+        <span class="qty-display">1</span>
+        <button class="qty-btn qty-btn--plus">+</button>
+      </div>
+
+      <!-- Add to Cart -->
+      <form method="post" action="{{ routes.cart_add_url }}">
+        <input type="hidden" name="id" value="{{ first_variant.id }}" id="SelectedVariantId">
+        <input type="hidden" name="quantity" class="qty-hidden" value="1">
+        <button type="submit" class="btn-primary product-add-btn" style="margin-top:1.25rem;width:100%;padding:1rem;font-size:1rem;border-radius:1rem;justify-content:center;">
+          {% if first_variant.available %}
+            🛒 Add to Cart — {{ first_variant.price | money }}
+          {% else %}
+            Sold Out
+          {% endif %}
+        </button>
+      </form>
+
+      <a href="https://wa.me/{{ settings.whatsapp_number }}?text={{ 'Hi, I want to order ' | append: product.title | url_encode }}" target="_blank" rel="noopener" class="btn-outline-white" style="margin-top:0.75rem;width:100%;justify-content:center;background:transparent;border:2px solid var(--color-dark-green);color:var(--color-dark-green);border-radius:1rem;padding:0.875rem;">
+        💬 Order via WhatsApp
+      </a>
+
+      <!-- Description -->
+      {% if product.description != blank %}
+        <div class="product-desc">{{ product.description }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Related products -->
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <div style="margin-top:4rem;">
+      <h2 class="section-title" style="text-align:center;margin-bottom:2rem;">You May Also Like</h2>
+      <div class="products-grid">
+        {% for rec in recommendations.products limit: 4 %}
+          {% render 'product-card', product: rec, index: forloop.index0 %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+document.querySelectorAll('.product-gallery__thumb').forEach(thumb => {
+  thumb.addEventListener('click', function() {
+    document.querySelectorAll('.product-gallery__thumb').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    document.getElementById('MainProductImage').src = this.dataset.src;
+  });
+});
+
+document.querySelectorAll('.variant-option').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const group = this.closest('.variant-options');
+    group.querySelectorAll('.variant-option').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+document.querySelector('.qty-btn--minus')?.addEventListener('click', () => {
+  const d = document.querySelector('.qty-display');
+  if (parseInt(d.textContent) > 1) d.textContent = parseInt(d.textContent) - 1;
+  document.querySelector('.qty-hidden').value = d.textContent;
+});
+document.querySelector('.qty-btn--plus')?.addEventListener('click', () => {
+  const d = document.querySelector('.qty-display');
+  d.textContent = parseInt(d.textContent) + 1;
+  document.querySelector('.qty-hidden').value = d.textContent;
+});
+</script>
+
+{% schema %}
+{ "name": "Product", "settings": [], "presets": [{ "name": "Product" }] }
+{% endschema %}

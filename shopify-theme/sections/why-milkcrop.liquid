@@ -1,0 +1,55 @@
+<section id="why-milkcrop" class="section-padding" style="background:#fdf8f0;">
+  <div class="container">
+    <div class="text-center fade-in" style="margin-bottom:3.5rem;">
+      <span class="badge-green">Our Difference</span>
+      <h2 class="section-title" style="margin-top:0.75rem;">Why Families Trust Milk Crop</h2>
+      <p class="section-sub">We take pride in every jar we deliver. Here is what sets us apart from every other ghee brand.</p>
+    </div>
+
+    <div class="features-grid" style="margin-bottom:2rem;">
+      {% for block in section.blocks %}
+        <div class="feature-card fade-in" style="background:{{ block.settings.bg | default: '#fff7ed' }};border-color:{{ block.settings.border | default: '#fed7aa' }};" {{ block.shopify_attributes }}>
+          <div class="feature-card__icon" style="background:{{ block.settings.icon_bg | default: '#ffedd5' }};">{{ block.settings.emoji | default: '🪔' }}</div>
+          <div>
+            <h3 style="font-weight:700;color:#1f2937;font-size:0.95rem;margin-bottom:0.375rem;">{{ block.settings.title | default: 'Traditional Bilona Method' }}</h3>
+            <p style="color:#6b7280;font-size:0.875rem;line-height:1.6;">{{ block.settings.description | default: 'Slow wood-fired churning preserves all natural nutrients.' }}</p>
+          </div>
+        </div>
+      {% else %}
+        <div class="feature-card" style="background:#fff7ed;border-color:#fed7aa;"><div class="feature-card__icon" style="background:#ffedd5;">🪔</div><div><h3 style="font-weight:700;color:#1f2937;font-size:0.95rem;margin-bottom:0.375rem;">Traditional Bilona Method</h3><p style="color:#6b7280;font-size:0.875rem;line-height:1.6;">Slow wood-fired churning preserves all natural nutrients. No shortcuts, no machines — just tradition.</p></div></div>
+        <div class="feature-card" style="background:#fef2f2;border-color:#fecaca;"><div class="feature-card__icon" style="background:#fee2e2;">🚫</div><div><h3 style="font-weight:700;color:#1f2937;font-size:0.95rem;margin-bottom:0.375rem;">Free of Processing</h3><p style="color:#6b7280;font-size:0.875rem;line-height:1.6;">Zero industrial processing. We never use centrifuge separators that destroy natural nutrients and aroma.</p></div></div>
+        <div class="feature-card" style="background:#eff6ff;border-color:#bfdbfe;"><div class="feature-card__icon" style="background:#dbeafe;">✅</div><div><h3 style="font-weight:700;color:#1f2937;font-size:0.95rem;margin-bottom:0.375rem;">Certified for Purity & Quality</h3><p style="color:#6b7280;font-size:0.875rem;line-height:1.6;">Every batch is carefully checked and certified for purity. Zero adulteration guaranteed, every single time.</p></div></div>
+        <div class="feature-card" style="background:#faf5ff;border-color:#e9d5ff;"><div class="feature-card__icon" style="background:#ede9fe;">📦</div><div><h3 style="font-weight:700;color:#1f2937;font-size:0.95rem;margin-bottom:0.375rem;">Pan India Delivery</h3><p style="color:#6b7280;font-size:0.875rem;line-height:1.6;">Insulated packaging keeps your ghee fresh from our cold-chain farm facility to your doorstep.</p></div></div>
+      {% endfor %}
+    </div>
+
+    <div class="stats-bar fade-in">
+      <div><div class="stat-val">100%</div><div class="stat-label">No Chemicals</div></div>
+      <div><div class="stat-val">Zero</div><div class="stat-label">Preservatives</div></div>
+      <div><div class="stat-val">100%</div><div class="stat-label">Nutrition Intact</div></div>
+      <div><div class="stat-val">Zero</div><div class="stat-label">Synthetic Dyes</div></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Milk Crop",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "emoji", "label": "Emoji Icon", "default": "🪔" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Traditional Bilona Method" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "color", "id": "bg", "label": "Background", "default": "#fff7ed" },
+        { "type": "color", "id": "border", "label": "Border Color", "default": "#fed7aa" },
+        { "type": "color", "id": "icon_bg", "label": "Icon Background", "default": "#ffedd5" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Why Milk Crop" }]
+}
+{% endschema %}

@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "hero-slideshow": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "asset_image": "a2-ghee-farm-banner.png",
+            "badge": "A2 Ghee — Direct from Farm",
+            "title": "Pure A2 Cow",
+            "title_highlight": "Ghee",
+            "subtitle": "Mothiganapur's Finest",
+            "description": "Milk Crop is a family-run dairy farm based in Mothiganapur. Every drop of milk comes only from our own farm-raised cows, made into ghee using the traditional bilona method.",
+            "cta_text": "Shop A2 Cow Ghee",
+            "stats": "100%|A2 Milk,Bilona|Method,4.9★|Rated",
+            "tag": "BESTSELLER",
+            "bg_from": "#0e3320",
+            "bg_to": "#1a4a30",
+            "accent": "#f5c842"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "asset_image": "a2-ghee-hero.png",
+            "badge": "Pure & Natural",
+            "title": "A2 Ghee",
+            "title_highlight": "Farm Fresh",
+            "subtitle": "Small Batch • Bilona Churned",
+            "description": "Our ghee is prepared in small batches using the traditional bilona method — pure, slow, and honest. No shortcuts, no additives. Just real ghee the way your grandmother made it.",
+            "cta_text": "Shop Now",
+            "stats": "2x|Richer,Zero|Additives,Daily|Fresh",
+            "tag": "PREMIUM",
+            "bg_from": "#5c3a00",
+            "bg_to": "#3a2200",
+            "accent": "#f5c842"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "asset_image": "buffalo-ghee-banner.png",
+            "badge": "Pure & Rich",
+            "title": "A2 Buffalo",
+            "title_highlight": "Ghee",
+            "subtitle": "Dense • Creamy • Authentic",
+            "description": "Our A2 Buffalo Ghee is made from pure buffalo milk using the traditional bilona method. Rich in flavor, dense in texture — the choice of connoisseurs.",
+            "cta_text": "Shop Buffalo Ghee",
+            "stats": "Pure|Buffalo,Bilona|Method,4.8★|Rated",
+            "tag": "NEW",
+            "bg_from": "#0a2a0a",
+            "bg_to": "#1a4a1a",
+            "accent": "#f5c842"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2", "slide-3"]
+    },
+    "featured-categories": { "type": "featured-categories" },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "title": "Our Best Sellers",
+        "subtitle": "Loved by thousands of families across India. Pure, authentic, and delivered fresh to your doorstep.",
+        "products_limit": 4
+      }
+    },
+    "customer-photos": { "type": "customer-photos" },
+    "why-milkcrop": {
+      "type": "why-milkcrop",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "emoji": "🪔", "title": "Traditional Bilona Method", "description": "Slow wood-fired churning preserves all natural nutrients. No shortcuts, no machines — just tradition.", "bg": "#fff7ed", "border": "#fed7aa", "icon_bg": "#ffedd5" } },
+        "f2": { "type": "feature", "settings": { "emoji": "🚫", "title": "Free of Processing", "description": "Zero industrial processing. We never use centrifuge separators that destroy natural nutrients and aroma.", "bg": "#fef2f2", "border": "#fecaca", "icon_bg": "#fee2e2" } },
+        "f3": { "type": "feature", "settings": { "emoji": "✅", "title": "Certified for Purity & Quality", "description": "Every batch is carefully checked and certified for purity. Zero adulteration guaranteed, every single time.", "bg": "#eff6ff", "border": "#bfdbfe", "icon_bg": "#dbeafe" } },
+        "f4": { "type": "feature", "settings": { "emoji": "📦", "title": "Pan India Delivery", "description": "Insulated packaging keeps your ghee fresh from our cold-chain farm facility to your doorstep.", "bg": "#faf5ff", "border": "#e9d5ff", "icon_bg": "#ede9fe" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"]
+    },
+    "process-steps": {
+      "type": "process-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "emoji": "🐄", "label": "Fresh A2 Cow & Buffalo Milk", "description": "Fresh milk comes from our own farm-raised cows and buffaloes." } },
+        "s2": { "type": "step", "settings": { "emoji": "🔥", "label": "Gentle Heating of Milk", "description": "Milk is slowly warmed to prepare it for natural fermentation." } },
+        "s3": { "type": "step", "settings": { "emoji": "🫙", "label": "Natural Curd Formation", "description": "The milk is set into curd naturally, giving ghee its depth and aroma." } },
+        "s4": { "type": "step", "settings": { "emoji": "🪢", "label": "Bilona Method Churning", "description": "Curd is hand-churned to separate rich butter in the traditional way." } },
+        "s5": { "type": "step", "settings": { "emoji": "🪔", "label": "Butter Heating", "description": "Butter is gently heated until it transforms into golden aromatic ghee." } },
+        "s6": { "type": "step", "settings": { "emoji": "🍯", "label": "Packed Fresh for You", "description": "The finished ghee is filtered, packed, and sent fresh to your home." } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4", "s5", "s6"]
+    },
+    "health-benefits": { "type": "health-benefits" },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "name": "Priya Sharma", "city": "Hyderabad", "text": "The best ghee I've ever tasted! The aroma is divine, and you can tell it's made the traditional way. My whole family loves it.", "rating": 5 } },
+        "r2": { "type": "review", "settings": { "name": "Rahul Gupta", "city": "Mumbai", "text": "Ordered 500ml and it arrived within 3 days, perfectly packaged. The taste is exactly like what my grandmother used to make.", "rating": 5 } },
+        "r3": { "type": "review", "settings": { "name": "Anjali Reddy", "city": "Bangalore", "text": "I've been using Milk Crop ghee for 6 months now. The quality is consistent every time. Highly recommend to everyone!", "rating": 5 } },
+        "r4": { "type": "review", "settings": { "name": "Vikram Singh", "city": "Delhi", "text": "The bilona method ghee has a completely different taste compared to store-bought. You can really feel the difference. Worth every rupee!", "rating": 5 } },
+        "r5": { "type": "review", "settings": { "name": "Meena Patel", "city": "Pune", "text": "Bought for my parents and they absolutely love it. The aroma when you open the jar is incredible. Will keep ordering!", "rating": 5 } },
+        "r6": { "type": "review", "settings": { "name": "Suresh Kumar", "city": "Chennai", "text": "Tried many brands claiming A2 ghee but this is the real deal. You can see the texture difference and taste it. Amazing product!", "rating": 5 } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    "certifications": { "type": "certifications" },
+    "founder-story": {
+      "type": "founder-story",
+      "settings": {
+        "founder_name": "Angad Singh Sadana",
+        "founder_title": "Founder, Milk Crop • Mothiganapur, India"
+      }
+    },
+    "instagram-feed": { "type": "instagram-feed" },
+    "shipping-info": { "type": "shipping-info" },
+    "faq": { "type": "faq" },
+    "final-cta": { "type": "final-cta" }
+  },
+  "order": ["hero-slideshow", "featured-categories", "featured-products", "customer-photos", "why-milkcrop", "process-steps", "health-benefits", "testimonials", "certifications", "founder-story", "instagram-feed", "shipping-info", "faq", "final-cta"]
+}

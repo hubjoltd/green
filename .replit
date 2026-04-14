@@ -1,0 +1,39 @@
+modules = ["nodejs-20", "web", "bash", "postgresql-16"]
+
+[[artifacts]]
+id = "artifacts/api-server"
+
+[[artifacts]]
+id = "artifacts/mockup-sandbox"
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+FSHIP_API_KEY = "414e51798add5329dbd91d9d3861f5a6eec228475f61d9d00904898f129d363b"
+EASEBUZZ_MERCHANT_KEY = "3WGMECF3TS"
+EASEBUZZ_SALT = "DSCXFCBX1G"
+EASEBUZZ_MODE = "live"
+WHATSAPP_API_KEY = "464052ATd3I135j6956434cP1"
+WHATSAPP_SENDER_ID = "918096669552"
+FSHIP_WAREHOUSE_ID = "235477"

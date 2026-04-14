@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "Fship API — Milk Crop",
+    "_postman_id": "milkcrop-fship-2026",
+    "description": "Fship shipping API collection for Milk Crop integration.\n\nBase URL: https://capi.fship.in\n\nAuthentication: All requests use the header:\n  signature: bearer {{client_key}}\n\nSet the `client_key` variable in your Postman Environment with your Fship API key.\n\nNote: Your server IP must be whitelisted in the Fship dashboard before API calls will succeed.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://capi.fship.in",
+      "type": "string"
+    },
+    {
+      "key": "client_key",
+      "value": "YOUR_FSHIP_CLIENT_KEY",
+      "type": "string"
+    },
+    {
+      "key": "warehouse_id",
+      "value": "235477",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Rate Calculator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "signature",
+            "value": "bearer {{client_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origin_pincode\": \"400001\",\n  \"destination_pincode\": \"110001\",\n  \"shipment_weight\": 1.0,\n  \"payment_mode\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/ratecalculator",
+          "host": ["{{base_url}}"],
+          "path": ["api", "ratecalculator"]
+        },
+        "description": "Get shipping rates between two pincodes.\n\n**payment_mode:**\n- `1` = COD (Cash on Delivery)\n- `2` = Prepaid\n\n**shipment_weight:** Weight in kg (e.g. `1.0` for 1 kg)"
+      }
+    },
+    {
+      "name": "2. Create Forward Order (Prepaid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "signature",
+            "value": "bearer {{client_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_Name\": \"Rajesh Kumar\",\n  \"customer_Mobile\": \"9876543210\",\n  \"customer_Emailid\": \"rajesh@example.com\",\n  \"customer_Address\": \"12, MG Road, Connaught Place\",\n  \"customer_Address_Type\": \"Home\",\n  \"customer_PinCode\": \"110001\",\n  \"customer_City\": \"New Delhi\",\n  \"orderId\": \"MILKCROP-1001\",\n  \"invoice_Number\": \"INV-1001\",\n  \"payment_Mode\": 2,\n  \"order_Amount\": 999,\n  \"tax_Amount\": 0,\n  \"extra_Charges\": 0,\n  \"total_Amount\": 999,\n  \"cod_Amount\": 0,\n  \"shipment_Weight\": 1.0,\n  \"shipment_Length\": 15,\n  \"shipment_Width\": 15,\n  \"shipment_Height\": 15,\n  \"volumetric_Weight\": 0.68,\n  \"pick_Address_ID\": {{warehouse_id}},\n  \"products\": [\n    {\n      \"productName\": \"A2 Cow Ghee 1000ml\",\n      \"unitPrice\": 999,\n      \"quantity\": 1,\n      \"productCategory\": \"Food & Grocery\",\n      \"hsnCode\": \"15020090\",\n      \"sku\": \"GHEE-A2-COW-1000ML\",\n      \"taxRate\": 0,\n      \"productDiscount\": 0\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/createforwardorder",
+          "host": ["{{base_url}}"],
+          "path": ["api", "createforwardorder"]
+        },
+        "description": "Create a prepaid forward shipment order.\n\n**payment_mode:**\n- `1` = COD\n- `2` = Prepaid\n\n**pick_Address_ID:** Your Fship warehouse ID (235477 for Milk Crop).\n\n**volumetric_Weight:** Calculated as (L × W × H) / 5000. For a 15×15×15 cm box = 0.68 kg.\n\n**hsnCode:** `15020090` is the HSN code for ghee/clarified butter.\n\nOn success, the response includes:\n- `waybill` — the AWB/tracking number\n- `apiorderid` — Fship's internal order ID\n- `status` — `true` if successful"
+      }
+    },
+    {
+      "name": "3. Create Forward Order (COD)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "signature",
+            "value": "bearer {{client_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_Name\": \"Priya Sharma\",\n  \"customer_Mobile\": \"9123456789\",\n  \"customer_Emailid\": \"priya@example.com\",\n  \"customer_Address\": \"45, Banjara Hills, Road No 12\",\n  \"customer_Address_Type\": \"Home\",\n  \"customer_PinCode\": \"500034\",\n  \"customer_City\": \"Hyderabad\",\n  \"orderId\": \"MILKCROP-1002\",\n  \"invoice_Number\": \"INV-1002\",\n  \"payment_Mode\": 1,\n  \"order_Amount\": 1499,\n  \"tax_Amount\": 0,\n  \"extra_Charges\": 0,\n  \"total_Amount\": 1499,\n  \"cod_Amount\": 1499,\n  \"shipment_Weight\": 1.5,\n  \"shipment_Length\": 15,\n  \"shipment_Width\": 15,\n  \"shipment_Height\": 15,\n  \"volumetric_Weight\": 0.68,\n  \"pick_Address_ID\": {{warehouse_id}},\n  \"products\": [\n    {\n      \"productName\": \"A2 Buffalo Ghee 1000ml\",\n      \"unitPrice\": 999,\n      \"quantity\": 1,\n      \"productCategory\": \"Food & Grocery\",\n      \"hsnCode\": \"15020090\",\n      \"sku\": \"GHEE-A2-BUFFALO-1000ML\",\n      \"taxRate\": 0,\n      \"productDiscount\": 0\n    },\n    {\n      \"productName\": \"A2 Cow Ghee 500ml\",\n      \"unitPrice\": 500,\n      \"quantity\": 1,\n      \"productCategory\": \"Food & Grocery\",\n      \"hsnCode\": \"15020090\",\n      \"sku\": \"GHEE-A2-COW-500ML\",\n      \"taxRate\": 0,\n      \"productDiscount\": 0\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/createforwardorder",
+          "host": ["{{base_url}}"],
+          "path": ["api", "createforwardorder"]
+        },
+        "description": "Create a COD forward shipment order with multiple products.\n\n**cod_Amount** must equal **total_Amount** for COD orders.\n**payment_Mode** = `1` for COD."
+      }
+    },
+    {
+      "name": "4. Tracking History",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "signature",
+            "value": "bearer {{client_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"waybill\": \"REPLACE_WITH_AWB_NUMBER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/trackinghistory",
+          "host": ["{{base_url}}"],
+          "path": ["api", "trackinghistory"]
+        },
+        "description": "Get the full tracking event history for a shipment using its AWB number.\n\nThe AWB number (`waybill`) is returned in the `waybill` field when you create a shipment."
+      }
+    },
+    {
+      "name": "5. Shipment Summary",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "signature",
+            "value": "bearer {{client_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"waybill\": \"REPLACE_WITH_AWB_NUMBER\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/shipmentsummary",
+          "host": ["{{base_url}}"],
+          "path": ["api", "shipmentsummary"]
+        },
+        "description": "Get a concise status summary for a shipment using its AWB number.\n\nReturns current status, estimated delivery, and key event milestones — lighter than the full tracking history."
+      }
+    }
+  ]
+}

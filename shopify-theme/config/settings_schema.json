@@ -1,0 +1,131 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Milk Crop",
+    "theme_version": "1.1.0",
+    "theme_author": "Milk Crop Farm",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Store Logo",
+        "info": "Upload your Milk Crop logo. Recommended: 200x200px, circular."
+      },
+      {
+        "type": "image_picker",
+        "id": "founder_image",
+        "label": "Founder Image",
+        "info": "Photo for the Founder Story section."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32x32px PNG recommended."
+      }
+    ]
+  },
+  {
+    "name": "Navigation",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Go to **Online Store > Navigation** in your Shopify Admin to set up your menus. Create a menu with the handle `main-menu` for the header navigation."
+      },
+      {
+        "type": "paragraph",
+        "content": "Recommended menu links: Home (/), Shop (/collections/all), Our Story, Lab Reports (/pages/lab-reports), Track Order (/pages/track-order), FAQ (/#faq)."
+      }
+    ]
+  },
+  {
+    "name": "Contact & Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp Number",
+        "info": "Include country code, no + sign. e.g. 918096669552",
+        "default": "918096669552"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "WhatsApp Default Message",
+        "default": "Hi, I'd like to order Milk Crop Ghee"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Contact Email",
+        "default": "contact@milkcrop.in"
+      },
+      {
+        "type": "text",
+        "id": "store_address",
+        "label": "Store Address",
+        "default": "Mothiganapur, India"
+      },
+      {
+        "type": "url",
+        "id": "instagram_url",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "facebook_url",
+        "label": "Facebook URL"
+      }
+    ]
+  },
+  {
+    "name": "OTP Login Popup",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Enter the public Milk Crop API URL here. The Shopify theme uses it for OTP login, admin-panel products, and admin branding/banner data. Example: https://your-app.replit.app"
+      },
+      {
+        "type": "text",
+        "id": "api_server_url",
+        "label": "Milk Crop API URL",
+        "info": "Full public URL of your deployed Milk Crop API/server. You may enter either https://your-domain.com or https://your-domain.com/api; the theme normalizes it automatically.",
+        "default": ""
+      },
+      {
+        "type": "select",
+        "id": "product_source",
+        "label": "Product source for storefront sections",
+        "default": "shopify",
+        "options": [
+          { "value": "shopify", "label": "Shopify Admin products" },
+          { "value": "api", "label": "Milk Crop admin/API products" }
+        ],
+        "info": "Choose Shopify Admin products if you create products in Shopify. Choose Milk Crop admin/API products if you want the React admin panel products to appear in the theme."
+      },
+      {
+        "type": "checkbox",
+        "id": "login_popup_enabled",
+        "label": "Enable Login Popup",
+        "default": true,
+        "info": "Show the OTP login popup to new visitors."
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "footer_about",
+        "label": "Footer About Text",
+        "default": "Milk Crop is a family-run dairy farm based in Mothiganapur. Founded in 2024 by Angad Singh Sadana, we bring pure A2 ghee made using the traditional bilona method directly to your home."
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+uploads = []
+
+[[generated]]
+id = "FwauWm39_s1TCUnmgXcP0"
+uri = "file://artifacts/milkcrop/public/gir-cow-ghee.png"
+type = "image"
+title = "Premium Gir Cow Ghee jar"
+
+[[generated]]
+id = "hzNj562IE2abPYOAQz9ey"
+uri = "file://artifacts/milkcrop/public/buffalo-ghee.png"
+type = "image"
+title = "Premium Buffalo Ghee jar"
+
+[[generated]]
+id = "cjl17xMRLvFl1vD33HvwA"
+uri = "file://artifacts/milkcrop/public/white-butter.png"
+type = "image"
+title = "Fresh White Butter block"
+
+[[generated]]
+id = "1tii84GcQLiJruYxOSTfq"
+uri = "file://artifacts/milkcrop/public/paneer.png"
+type = "image"
+title = "Fresh Paneer block"
+
+[[outputs]]
+id = "G7aBoGqiyguJAr8KOZlYu"
+uri = "file://fship-postman-collection.json"
+type = "unspecified"
+title = "Fship API — Postman Collection"
+
+[[outputs]]
+id = "juZkrcg_C2R9iWN6CV_J4"
+uri = "file://milkcrop-shopify-theme.zip"
+type = "unspecified"
+title = "Milk Crop Shopify Theme (v1.2 — Full Fix)"

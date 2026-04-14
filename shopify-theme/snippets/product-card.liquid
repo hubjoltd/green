@@ -1,0 +1,36 @@
+{% assign savings_pct = 0 %}
+{% if product.compare_at_price > product.price %}
+  {% assign savings_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price %}
+{% endif %}
+
+<div class="product-card-wrap" data-category="{{ product.type | handleize }}" style="animation-delay:{{ index | times: 0.1 }}s;">
+  <a href="{{ product.url }}" class="product-card fade-in">
+    <div class="product-card__image">
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" loading="lazy">
+      {% else %}
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#fef9c3,#fde68a);display:flex;align-items:center;justify-content:center;font-size:3rem;">🫙</div>
+      {% endif %}
+      {% if savings_pct > 0 %}
+        <span class="product-card__badge product-card__badge--off">{{ savings_pct }}% OFF</span>
+      {% endif %}
+      {% if product.tags contains 'bestseller' or product.tags contains 'featured' %}
+        <span class="product-card__badge product-card__badge--featured">BESTSELLER</span>
+      {% endif %}
+    </div>
+    <div class="product-card__body">
+      <div class="product-card__title">{{ product.title }}</div>
+      <div class="product-card__price-row">
+        <span class="product-card__price">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}
+          <span class="product-card__price-compare">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+      <div class="product-card__rating">
+        <span class="product-card__stars">★★★★★</span>
+        <span>(100+)</span>
+      </div>
+      <button class="product-card__btn" onclick="event.preventDefault();event.stopPropagation();addToCart('{{ product.variants.first.id }}',1)">Add to Cart</button>
+    </div>
+  </a>
+</div>
