@@ -524,7 +524,7 @@ a { text-decoration: none; color: inherit; }
   display: flex; align-items: center; justify-content: center;
 }
 .pd-slide.active { opacity: 1; transform: scale(1); z-index: 1; }
-.pd-slide-img { width: 100%; height: 100%; object-fit: cover; }
+.pd-slide-img { width: 100%; height: 100%; object-fit: contain; background: #fffbeb; }
 .pd-slide-video { width: 100%; height: 100%; object-fit: cover; }
 .pd-slide-iframe { width: 100%; height: 100%; border: none; }
 .pd-slide-placeholder { font-size: 5rem; }
@@ -830,8 +830,7 @@ a { text-decoration: none; color: inherit; }
   /* On mobile: let the hero grow with content instead of being clipped */
   .hero-slider {
     height: auto !important;
-    min-height: 100svh;
-    min-height: 100vh;
+    min-height: unset;
   }
   /* Non-active slides are completely hidden on mobile (no translateX animation) */
   .hero-slide {
@@ -848,13 +847,11 @@ a { text-decoration: none; color: inherit; }
     display: flex;
     flex-direction: column;
     pointer-events: auto;
-    min-height: 100svh;
-    min-height: 100vh;
+    min-height: unset;
   }
   .hero-pt {
     height: auto !important;
-    min-height: 100svh;
-    min-height: 100vh;
+    min-height: unset;
   }
   .hero-pt .lg-row {
     flex: 1;
